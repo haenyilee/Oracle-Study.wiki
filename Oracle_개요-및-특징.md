@@ -18,6 +18,7 @@
       - 오라클 데이터는 인터넷에 저장되어있다고 생각하면 쉬움, 그래서 URL통해서 매번 연결해야함
 
 - 오라클의 Table형태는 2차원임
+![](https://lh3.googleusercontent.com/proxy/ZhV3lLkvVIw2sD2M1WL27r4bGay2YGG8lmhD1NfuVc-sZxkAdUY-OmLG0nkIpJpNEa0xSdQsJ4TrixeX5v69dZh_EwUTycbNDWHq2Fx4YA1b6J51WUX3mY6HlvkoTs8GpeY43JWwlWnloI19X28t1zPX_mEm9slvT1WSVEx1AWS5IbANsotOZqsERgwGAQKOXLO8A64)
   - 맨윗줄 : Column 
     - 자바에서는 멤버변수의 기능을 수행함
   - 행(1행제외) : Row, Record, Tuple(*튜플여러개 = cardinality)
