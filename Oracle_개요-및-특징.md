@@ -21,5 +21,12 @@
 ![](https://lh3.googleusercontent.com/proxy/ZhV3lLkvVIw2sD2M1WL27r4bGay2YGG8lmhD1NfuVc-sZxkAdUY-OmLG0nkIpJpNEa0xSdQsJ4TrixeX5v69dZh_EwUTycbNDWHq2Fx4YA1b6J51WUX3mY6HlvkoTs8GpeY43JWwlWnloI19X28t1zPX_mEm9slvT1WSVEx1AWS5IbANsotOZqsERgwGAQKOXLO8A64)
   - 맨윗줄 : Column 
     - 자바에서는 멤버변수의 기능을 수행함
-  - 행(1행제외) : Row, Record, Tuple(*튜플여러개 = cardinality)
+  - 행(1행제외) : Row, Record, Tuple(*튜플여러개 = cardinality) 
+     => row가 제어 단위임(한줄이 세트로 움직임)
   - 열(1열제외) : 도메인
+
+- 유형
+  - VARCHAR2(10) : 가변길이 문자데이터, 10자리까지의 글자
+  - NUMBER(4) : 숫자데이터 , 0~4자리까지의 정수
+  - NUMBER(7,2) : 숫자데이터 , '전체 7자리 + 소수점 이하 2자리'의 실수 데이터
+  - DATE : 날짜 형식
