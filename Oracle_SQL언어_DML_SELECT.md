@@ -50,6 +50,28 @@ SQL> DESC dept
   - 숫자는 작은따옴표(' ')를 사용하지 않음
 
 # 오라클의 데이터형
+```
+// 오라클 데이터형
+SQL> DESC dept
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ DEPTNO                                             NUMBER(2)
+ DNAME                                              VARCHAR2(14)
+ LOC                                                VARCHAR2(13)
+```
+
+``` java
+// 자바로 변형
+class DeptVO
+{
+    int deptno;
+    String dname;
+     String loc;   
+}
+
+```
+
+
 #### 문자형
 > 자바 : String
 
