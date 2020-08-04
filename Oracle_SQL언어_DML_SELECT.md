@@ -3,9 +3,13 @@
 - sql문장 익숙해지기
 
 # Run SQL Command Line
-- conn hr/happy : 사용자 계정에 접근
+- conn : 사용자 계정에 접근
+```
+SQL> conn hr/happy
+Connected.
+```
 - 엔터 : 저장
-- ed : 편집기 열기
+- ed 파일명 : 편집기 열기
 - DESC table명 : 컬럼명 확인
 ```
 SQL> DESC emp;
@@ -29,6 +33,11 @@ SQL> DESC dept
  DNAME                                              VARCHAR2(14)
  LOC                                                VARCHAR2(13)
 ```
+- @편집기파일명 : 편집기파일 안에 있는 코드 수행
+  - 관리자권한으로 실행하지 않으면 다른 곳에 저장됨
+  - 관리자권한으로 실행하면 [oracleexe-product- server - bin]에 저장됨
+- set linesize 숫자 : 너비 조절
+- set pagesize 숫자 : 한페이지에 숫자만큼 row가 배치되도록 설정(디폴트 : 14줄이 1페이지임)
 
 # 오라클의 단점
 - 오류가 나도 다음문장을 실행함(비절차적언어)
@@ -77,30 +86,65 @@ SELECT ename FROM emp WHERE ename LIKE '%a%';
 # SELECT
 > 데이터베이스로부터 저장되어 있는 데이터를 검색하는데 사용됨
 
-## 형식(필수조건)
+## 필수조건
+#### 형식
 ```
 SELECT() FROM table명
 ```
 - ()부분에 들어갈 내용
   - 필요한 데이터 : ```컬럼명1, 컬럼명2, 컬럼명3...```
   - 전체 데이터 : ```*```
+#### 활용
+```
+select * from emp;
+```
+  - 전체 가져오기
+```
+SELECT empno, ename, hiredate, job,sal FROM emp;
+```
+  - 원하는 컬럼만 가져오기
+```
+SQL> SELECT ename ||'님의 이번달 급여는 '||sal||'입니다' FROM emp;
 
-## 형식(옵션조건)
+ENAME||'님의이번달급여는'||SAL||'입니다'
+-----------------------------------------
+SMITH님의 이번달 급여는 800입니다
+ALLEN님의 이번달 급여는 1600입니다
+```
+  - || : 문자열 결합
+  - 작은따옴표(' ') : 문자열 처리
+  
+```
+SQL> SELECT empno "사번", ename "이름", hiredate "입사일", sal "급여",comm as 성과급 FROM emp;
+```
+  - 큰따옴표(" ") : 별칭주기
+
+
+## 옵션조건
+#### 형식
 ```
 WHERE 조건(if) 
 GROUP BY 그룹컬럼
 HAVING 그룹 조건
 ORDER BY 컬럼명(ASC|DESC)
 ```
-- 옵션들의 순서 틀리면 오류발생
+  - 옵션들의 순서 틀리면 오류발생
+#### 활용
+
 
 
 ## 기타
-- ```||``` : 문자열 결합, 논리연산자(조건 OR 조건)
+- ```||``` : 문자열 결합
 - ```&``` : 입력하시오
 ```
-SELECT ename FROM emp WHERE empno=&no;
-Enter value for no:
+SQL> SELECT ename FROM emp WHERE empno=&no;
+Enter value for no: 7788
+old   1: SELECT ename FROM emp WHERE empno=&no
+new   1: SELECT ename FROM emp WHERE empno=7788
+
+ENAME
+--------------------
+SCOTT
 ```
 - ```AND``` : 자바에서의 & 기능
 - ```LIKE``` : 자바에서의 contains
