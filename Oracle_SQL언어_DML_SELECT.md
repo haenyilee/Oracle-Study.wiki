@@ -95,14 +95,16 @@ SELECT() FROM table명
   - 필요한 데이터 : ```컬럼명1, 컬럼명2, 컬럼명3...```
   - 전체 데이터 : ```*```
 #### 활용
+  - 전체 가져오기
 ```
 select * from emp;
 ```
-  - 전체 가져오기
+  - 원하는 컬럼만 가져오기
 ```
 SELECT empno, ename, hiredate, job,sal FROM emp;
 ```
-  - 원하는 컬럼만 가져오기
+  - || : 문자열 결합
+  - 작은따옴표(' ') : 문자열 처리
 ```
 SQL> SELECT ename ||'님의 이번달 급여는 '||sal||'입니다' FROM emp;
 
@@ -111,13 +113,14 @@ ENAME||'님의이번달급여는'||SAL||'입니다'
 SMITH님의 이번달 급여는 800입니다
 ALLEN님의 이번달 급여는 1600입니다
 ```
-  - || : 문자열 결합
-  - 작은따옴표(' ') : 문자열 처리
+  - 큰따옴표(" ") : 별칭주기
   
 ```
 SQL> SELECT empno "사번", ename "이름", hiredate "입사일", sal "급여",comm as 성과급 FROM emp;
 ```
-  - 큰따옴표(" ") : 별칭주기
+
+
+
 
 
 ## 옵션조건
@@ -130,6 +133,22 @@ ORDER BY 컬럼명(ASC|DESC)
 ```
   - 옵션들의 순서 틀리면 오류발생
 #### 활용
+- ORDER BY : 정렬
+  - 속도가 느려서 주로 INDEX사용
+  - DESC : 내림차순
+  - ASC : 오름차순(생략가능)
+  - 오라클은 1번부터 시작됨
+```
+SQL> SELECT ename,sal FROM emp ORDER BY sal; // ORDER BY 뒤에 sal 대신 2로 입력해도 됨(ename은 1)
+
+ENAME                       SAL
+-------------------- ----------
+SMITH                       800
+JAMES                       950
+ADAMS                      1100
+```
+
+
 
 
 
