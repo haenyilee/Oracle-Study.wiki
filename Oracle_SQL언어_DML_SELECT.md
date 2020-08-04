@@ -1,16 +1,16 @@
 ## 학습목표
 - 자바와 왜 연동해야 하는가?
-- sql문장 익숙해지기
+- SQL문장 익숙해지기
 
 # Run SQL Command Line
-- conn : 사용자 계정에 접근
+- ```conn``` : 사용자 계정에 접근
 ```
 SQL> conn hr/happy
 Connected.
 ```
-- 엔터 : 저장
-- ed 파일명 : 편집기 열기
-- DESC table명 : 컬럼명 확인
+- ```엔터``` : 저장
+- ```ed``` _파일명_ : 편집기 열기
+- ```DESC``` _table명_ : 컬럼명 확인
 ```
 SQL> DESC emp;
  Name                                      Null?    Type
@@ -24,7 +24,7 @@ SQL> DESC emp;
  COMM                                               NUMBER(7,2)
  DEPTNO                                             NUMBER(2)
 ```
-- DESC DEPT : 구조 확인
+- ```DESC``` dept : 구조 확인
 ```
 SQL> DESC dept
  Name                                      Null?    Type
@@ -33,21 +33,27 @@ SQL> DESC dept
  DNAME                                              VARCHAR2(14)
  LOC                                                VARCHAR2(13)
 ```
-- @편집기파일명 : 편집기파일 안에 있는 코드 수행
+- ```@``` _파일명_ : 편집기파일 안에 있는 코드 수행
   - 관리자권한으로 실행하지 않으면 다른 곳에 저장됨
-  - 관리자권한으로 실행하면 [oracleexe-product- server - bin]에 저장됨
-- set linesize 숫자 : 너비 조절
-- set pagesize 숫자 : 한페이지에 숫자만큼 row가 배치되도록 설정(디폴트 : 14줄이 1페이지임)
+  - 관리자권한으로 실행하면 [oraclexe-product- server - bin]에 저장됨
+- ```set linesize``` _숫자_ : 너비 조절
+- ```set pagesize``` _숫자_ : 한페이지에 숫자만큼 row가 배치되도록 설정(디폴트 : 14줄이 1페이지임)
 
 # 오라클의 단점
 - 오류가 나도 다음문장을 실행함(비절차적언어)
 - 자바 : 오류가 나면 중간에 종료함
 
+# 오라클 주의점
+- 오라클은 정렬이 안된 상태임 => 오라클은 저장된 순서로 읽어오기 때문에
+- 오라클은 대소문자를 구분하지 않음
+- 날짜, 문자는 작은 따옴표(' ') 안에 작성해야 함
+  - 숫자는 작은따옴표(' ')를 사용하지 않음
+
 # SQL언어
 ![](https://media.geeksforgeeks.org/wp-content/uploads/sql-commands.jpg)
 - DCL : 데이터 제어 , 접근권한 주고 뺏기(DBA들의 권한)
   - GRANT : 권한 부여
-    - (예) GRANT CREATE VIEW TO hr : hr에게 view를 생성할 수 있는 권한을 주겠다
+    - (예) GRANT CREATE VIEW TO _hr_ : hr에게 view를 생성할 수 있는 권한을 주겠다
   - REVOKE : 권한 해제
 - DML : 데이터 조작어
   - SELECT : 데이터 검색 (DQL : 질의어)
@@ -66,7 +72,8 @@ SQL> DESC dept
   - ROLLBACK : 취소(*이미 저장되면 취소 못함)
 
 # SQL문 작성 방법
-- 대소문자 구분X : 저장된 데이터는 대소문자를 구분하지만 명령어는 대소문자 구분하지 않음
+- 대소문자 구분X
+  - 저장된 데이터는 대소문자를 구분하지만 명령어는 대소문자 구분하지 않음
   * 일반적으로 키워드는 대문자로 입력함
   * 다른 모든 언어, 테이블이름, 열이름은 소문자로 입력(권장)
 ```
@@ -89,11 +96,15 @@ SELECT ename FROM emp WHERE ename LIKE '%a%';
 ## 필수조건
 #### 형식
 ```
-SELECT() FROM table명
+SELECT() FROM (table명 , view명 , SELECT~~)
 ```
-- ()부분에 들어갈 내용
-  - 필요한 데이터 : ```컬럼명1, 컬럼명2, 컬럼명3...```
-  - 전체 데이터 : ```*```
+- SELECT 뒤 ( )부분에 들어갈 내용
+  - 필요한 데이터만 가져올때 : ```컬럼명1, 컬럼명2, 컬럼명3...```
+  - 전체 데이터를 가져올때 : ```*```
+  - SELECT는 자바에서의 for문의 기능을 한다고 볼 수 있음
+
+- FROM 뒤에 들어갈 수 있는 내용
+  - table명 , view명 , SELECT~~
 #### 활용
   - 전체 가져오기
 ```
@@ -133,7 +144,22 @@ ORDER BY 컬럼명(ASC|DESC)
 ```
   - 옵션들의 순서 틀리면 오류발생
 #### 활용
-- ORDER BY : 정렬
+- ```WHERE``` : 조건검색(자바의 if와 같은 용도)
+```
+-- 80년도에 입사한 사람 찾기
+SQL> select ename, sal,hiredate from emp where hiredate>='80/01/01' and hiredate<='80/12/31';
+
+ENAME                       SAL HIREDATE
+-------------------- ---------- --------
+SMITH                       800 80/12/17
+````
+  - 날짜, 문자는 작은 따옴표(' ') 안에 작성해야 함
+  - 숫자는 작은따옴표(' ')를 사용하지 않음
+
+- ```GROUP BY``` : 그룹별 처리
+- ```HAVING``` : 그룹 조건
+  - GROUP BY가 쓰이지 않았다면 존재할 수 없음
+- ```ORDER BY``` : 정렬
   - 속도가 느려서 주로 INDEX사용
   - DESC : 내림차순
   - ASC : 오름차순(생략가능)
@@ -153,7 +179,11 @@ ADAMS                      1100
 
 
 ## 기타
-- ```||``` : 문자열 결합
+- ```DISTINCT``` : 중복된 데이터를 제외하고 출력
+```
+SQL> SELECT DISTINCT job FROM emp;
+SQL> SELECT DISTINCT deptno FROM emp;
+```
 - ```&``` : 입력하시오
 ```
 SQL> SELECT ename FROM emp WHERE empno=&no;
