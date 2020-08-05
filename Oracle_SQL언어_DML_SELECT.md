@@ -261,7 +261,7 @@ WHERE ename<'KING';
 > 산술연산자 : SELECT 뒤에서 사용  
 > 나머지 연산자 : WHERE 뒤에서 사용
 
-### DML_SELECT_옵션조건_WHERE_연산자 | 산술연산자 : ```+``` , ```-``` , ```*``` , ```/```
+### WHERE_연산자 | 산술연산자 : ```+``` , ```-``` , ```*``` , ```/```
 - NULL값일때는 연산처리가 불가함
 ```
 -- NULL값을 처리하지 않고 더한 경우
@@ -292,7 +292,7 @@ SMITH                       800       9600
 ALLEN                      1600      19200
 ```
 
-### DML_SELECT_옵션조건_WHERE_연산자 | 비교연산자
+### WHERE_연산자 | 비교연산자
 - 오라클에서는 비교연산자로 문자열이나 날짜를 비교할 수 있다.
   - 자바에서는 equals(),compare()를 사용하지 않으면 불가능
 
@@ -355,7 +355,7 @@ SQL> SELECT * FROM emp WHERE hiredate>'82/12/09'; // 날짜도 비교연산자 �
 - ```>=``` : 크거나 같다
   
 
-### DML_SELECT_옵션조건_WHERE_연산자 | 논리연산자 : 두 개의 조건을 비교할 때 사용함
+### WHERE_연산자 | 논리연산자 : 두 개의 조건을 비교할 때 사용함
 
 ||AND|OR|
 |---|--|--|
@@ -379,7 +379,7 @@ SQL> SELECT * FROM emp WHERE sal>=1500 OR sal<=3000;
 ```
 
 
-### DML_SELECT_옵션조건_WHERE_연산자 | ```NULL``` : 아예 값이 없는 것
+### WHERE_연산자 | ```NULL``` : 아예 값이 없는 것
 - ```IS NULL``` : NULL값일 경우에 처리하는 연산자
 
 ```
@@ -399,7 +399,7 @@ SQL> SELECT ename,comm FROM emp WHERE comm IS NOT NULL;
 
 - 오라클에서 null과 연산하면 null값이 나온다(10+null=null)
 
-### DML_SELECT_옵션조건_WHERE_연산자 | ```IN``` : OR가 여러개일 경우에 대체하는 연산자
+### WHERE_연산자 | ```IN``` : OR가 여러개일 경우에 대체하는 연산자
 - ```IN``` 
   - 형식 : _칼럼명_ ```IN``` (_조건값1,조건값2,조건값3_);
 
@@ -426,7 +426,7 @@ SQL> SELECT * FROM emp WHERE deptno NOT IN(10,20);
 
 
 
-### DML_SELECT_옵션조건_WHERE_연산자 | ```BETWEEN ~ AND ~ ``` : 기간이나 범위를 구할 때 사용
+### WHERE_연산자 | ```BETWEEN ~ AND ~ ``` : 기간이나 범위를 구할 때 사용
 - 속도가 비교연산자보다 느림
 - 문자열, 날짜도 처리 가능함
 ```
@@ -453,7 +453,7 @@ SQL> SELECT * FROM emp WHERE hiredate NOT BETWEEN '81/01/01' AND '81/12/31';
 
 
 
-### DML_SELECT_옵션조건_WHERE_연산자 | ```LIKE``` : 유사문자열 찾기
+### WHERE_연산자 | ```LIKE``` : 유사문자열 찾기
 - 포함문자, 시작문자 , 끝 , 글자수 찾는 경우에 사용
 - 형식 : ```WHERE``` _컬럼명_ ```LIKE``` ```'%``` _찾을문자_ ```%'```  
 
@@ -461,6 +461,12 @@ SQL> SELECT * FROM emp WHERE hiredate NOT BETWEEN '81/01/01' AND '81/12/31';
   - 'A%'    : A로 시작하는 모든 문자열     (자바 : startsWith()와 유사)
   - '%A'    : A로 끝나는 모든 문자열       (자바 : endsWith()와 유사)
   - '%A%'   : A를 포함하고 있는 모든 문자열 (자바 : contains()와 유사)
+  - '%'||?||'%' : 무슨데이터 들어갈지 모르는 경우(1개)
+  - '%'||?,?||'%' : 무슨데이터 들어갈지 모르는 경우(2개)  
+[like 연산자의 변수 처리 및 예제](https://oingbong.tistory.com/112)
+[?의 역할 : preparedStatement](https://cocodo.tistory.com/11)
+[LIKE와 preparedStatement](http://cocagolau.blogspot.com/2014/04/sql-prepared-statement-like.html)
+
 
 ```
 -- 이름이 A로 시작하는 사원의 모든 정보 출력
@@ -546,6 +552,7 @@ SMITH                       800
 JAMES                       950
 ADAMS                      1100
 ```
+
 ## 집합연산자
 - 컬럼이 같아야 사용할 수 있음
 
@@ -572,6 +579,7 @@ ADAMS                      1100
 SQL> SELECT DISTINCT job FROM emp;
 SQL> SELECT DISTINCT deptno FROM emp;
 ```
+
 - ```&``` : 입력하시오
 ```
 SQL> SELECT ename FROM emp WHERE empno=&no;
