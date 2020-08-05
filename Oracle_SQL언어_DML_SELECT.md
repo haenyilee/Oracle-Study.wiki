@@ -74,7 +74,7 @@ class DeptVO
 ```
 
 
-### 문자형
+### 오라클의 데이터형 | 문자형
 > 자바 : String
 
 |유형| 오라클|자바|
@@ -94,7 +94,7 @@ class DeptVO
   - 많은 양의 데이터 저장이 가능하기 때문에 줄거리, 뉴스, 자기소개 등에 쓰이는 데이터형임
   - 가변형이기 때문에 들어온 갯수만큼 메모리 지정해줌
 
-### 숫자형
+### 오라클의 데이터형 | 숫자형
 > 자바 : int, double
 - NUMBER(4) 
   - 정수형
@@ -103,13 +103,13 @@ class DeptVO
   - 정수 OR 실수형
   - ( ) 안 뒤에 숫자는 소수점 자리수 
 
-### 날짜형
+### 오라클의 데이터형 | 날짜형
 > 자바 : java.util.Date
 - DATE
 - TIMESTAMP
   - 운동 경기할때 주로 사용되는 시간단위
 
-### 기타형
+### 오라클의 데이터형 | 기타형
 > 자바 : java.io.InputStream
 
 - BFILE
@@ -119,6 +119,18 @@ class DeptVO
   - 4GB까지 저장할수 있음
   - 바이트 형식으로 저장됨
   - 증명사진, 동영상, 그림파일에 주로 사용됨
+
+# SQL문 작성 방법
+- 대소문자 구분X
+  - 저장된 데이터는 대소문자를 구분하지만 명령어는 대소문자 구분하지 않음
+  * 일반적으로 키워드는 대문자로 입력함
+  * 다른 모든 언어, 테이블이름, 열이름은 소문자로 입력(권장)
+```
+SELECT ename FROM emp WHERE ename LIKE '%A%';
+SELECT ename FROM emp WHERE ename LIKE '%a%';
+```
+- 여러 줄에 입력할 수 있음
+- 마지막 절의 끝에 ';'을 통해 명령이 끝났음을 표시함
 
 # SQL언어
 ![](https://media.geeksforgeeks.org/wp-content/uploads/sql-commands.jpg)
@@ -143,17 +155,7 @@ class DeptVO
   - ROLLBACK : 취소(*이미 저장되면 취소 못함)
 
 
-# SQL문 작성 방법
-- 대소문자 구분X
-  - 저장된 데이터는 대소문자를 구분하지만 명령어는 대소문자 구분하지 않음
-  * 일반적으로 키워드는 대문자로 입력함
-  * 다른 모든 언어, 테이블이름, 열이름은 소문자로 입력(권장)
-```
-SELECT ename FROM emp WHERE ename LIKE '%A%';
-SELECT ename FROM emp WHERE ename LIKE '%a%';
-```
-- 여러 줄에 입력할 수 있음
-- 마지막 절의 끝에 ';'을 통해 명령이 끝났음을 표시함
+
 
 
 # DML : 데이터 조작어
@@ -163,7 +165,7 @@ SELECT ename FROM emp WHERE ename LIKE '%a%';
 - DELETE : 데이터 삭제(ROW단위)
 
 
-# SELECT
+# DML | SELECT
 - 데이터베이스로부터 저장되어 있는 데이터를 검색하는데 사용됨  
 ```
 -- 필수조건
@@ -179,7 +181,7 @@ FROM table명(데이터가 저장된 위치)
 ]
 ```
 
-## 필수조건
+## DML_SELECT | 필수조건
 ```
 SELECT() FROM (table명 , view명 , SELECT~~)
 ```
@@ -191,13 +193,13 @@ SELECT() FROM (table명 , view명 , SELECT~~)
 - FROM 뒤에 들어갈 수 있는 내용
   - table명 , view명 , SELECT~~
 
-### 전체 가져오기
+### DML_SELECT_필수조건 | 전체 가져오기
 
 ```
 select * from emp;
 ```
 
-### 원하는 컬럼만 가져오기
+### DML_SELECT_필수조건 | 원하는 컬럼만 가져오기
 
 ```
 SELECT empno, ename, hiredate, job,sal FROM emp;
@@ -223,7 +225,7 @@ SQL> SELECT empno "사번", ename "이름", hiredate "입사일", sal "급여",c
 
 
 
-## 옵션조건
+## DML_SELECT | 옵션조건
 ```
 WHERE 조건(if) 
 GROUP BY 그룹컬럼
@@ -232,7 +234,7 @@ ORDER BY 컬럼명(ASC|DESC)
 ```
   - 옵션들의 순서 틀리면 오류발생
 
-### WHERE : 조건검색(자바의 if조건문과 같은 용도)
+### DML_SELECT_옵션조건 | WHERE : 조건검색(자바의 if조건문과 같은 용도)
 - 형식 : ```WHERE``` _컬럼명_ _연산자_ _값_
     - 날짜, 문자는 작은 따옴표(' ') 안에 작성해야 함
     - 숫자는 작은따옴표(' ')를 사용하지 않음
@@ -255,11 +257,11 @@ WHERE ename<'KING';
 
 
 
-### WHERE문장을 사용하기 위해서 반드시 필요한 연산자
+### DML_SELECT_옵션조건_WHERE | WHERE문장을 사용하기 위해서 반드시 필요한 연산자
 > 산술연산자 : SELECT 뒤에서 사용  
 > 나머지 연산자 : WHERE 뒤에서 사용
 
-#### 산술연산자 : ```+``` , ```-``` , ```*``` , ```/```
+#### DML_SELECT_옵션조건_WHERE_연산자 | 산술연산자 : ```+``` , ```-``` , ```*``` , ```/```
 - NULL값일때는 연산처리가 불가함
 ```
 -- NULL값을 처리하지 않고 더한 경우
@@ -290,7 +292,7 @@ SMITH                       800       9600
 ALLEN                      1600      19200
 ```
 
-#### 비교연산자
+#### DML_SELECT_옵션조건_WHERE_연산자 | 비교연산자
 - 오라클에서는 비교연산자로 문자열이나 날짜를 비교할 수 있다.
   - 자바에서는 equals(),compare()를 사용하지 않으면 불가능
 
@@ -353,7 +355,7 @@ SQL> SELECT * FROM emp WHERE hiredate>'82/12/09'; // 날짜도 비교연산자 �
 - ```>=``` : 크거나 같다
   
 
-#### 논리연산자 : 두 개의 조건을 비교할 때 사용함
+#### DML_SELECT_옵션조건_WHERE_연산자 | 논리연산자 : 두 개의 조건을 비교할 때 사용함
 
 ||AND|OR|
 |---|--|--|
@@ -377,7 +379,7 @@ SQL> SELECT * FROM emp WHERE sal>=1500 OR sal<=3000;
 ```
 
 
-#### ```NULL``` : 아예 값이 없는 것
+#### DML_SELECT_옵션조건_WHERE_연산자 | ```NULL``` : 아예 값이 없는 것
 - ```IS NULL``` : NULL값일 경우에 처리하는 연산자
 
 ```
@@ -397,7 +399,7 @@ SQL> SELECT ename,comm FROM emp WHERE comm IS NOT NULL;
 
 - 오라클에서 null과 연산하면 null값이 나온다(10+null=null)
 
-#### ```IN``` : OR가 여러개일 경우에 대체하는 연산자
+#### DML_SELECT_옵션조건_WHERE_연산자 | ```IN``` : OR가 여러개일 경우에 대체하는 연산자
 - ```IN``` 
   - 형식 : _칼럼명_ ```IN``` (_조건값1,조건값2,조건값3_);
 
@@ -424,7 +426,7 @@ SQL> SELECT * FROM emp WHERE deptno NOT IN(10,20);
 
 
 
-#### ```BETWEEN ~ AND ~ ``` : 기간이나 범위를 구할 때 사용
+#### DML_SELECT_옵션조건_WHERE_연산자 | ```BETWEEN ~ AND ~ ``` : 기간이나 범위를 구할 때 사용
 - 속도가 비교연산자보다 느림
 - 문자열, 날짜도 처리 가능함
 ```
@@ -451,7 +453,7 @@ SQL> SELECT * FROM emp WHERE hiredate NOT BETWEEN '81/01/01' AND '81/12/31';
 
 
 
-#### ```LIKE``` : 유사문자열 찾기
+#### DML_SELECT_옵션조건_WHERE_연산자 | ```LIKE``` : 유사문자열 찾기
 - 포함문자, 시작문자 , 끝 , 글자수 찾는 경우에 사용
 - 형식 : ```WHERE``` _컬럼명_ ```LIKE``` ```'%``` _찾을문자_ ```%'```  
 
@@ -498,12 +500,12 @@ SQL> SELECT * FROM emp WHERE ename LIKE '____';
 
 
 
-### ```GROUP BY``` : 그룹별 처리
+### DML_SELECT_옵션조건_WHERE | ```GROUP BY``` : 그룹별 처리
 
-### ```HAVING``` : 그룹 조건
+### DML_SELECT_옵션조건_WHERE | ```HAVING``` : 그룹 조건
   - GROUP BY가 쓰이지 않았다면 존재할 수 없음
 
-### ```ORDER BY``` : 정렬
+### DML_SELECT_옵션조건_WHERE | ```ORDER BY``` : 정렬
 - 순서 : 맨 마지막 줄에 쓰임
 - 형식 : ```ORDER BY``` _컬럼명_ ```ASC```or```DESC```
 - 속도가 느려서 주로 INDEX사용
