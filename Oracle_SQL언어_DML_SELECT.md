@@ -25,7 +25,7 @@ SQL> DESC emp;
  COMM                                               NUMBER(7,2)
  DEPTNO                                             NUMBER(2)
 ```
-- ```DESC``` dept : 구조 확인
+- ```DESC``` _파일명_ : 구조 확인
 ```
 SQL> DESC dept
  Name                                      Null?    Type
@@ -37,6 +37,7 @@ SQL> DESC dept
 - ```@``` _파일명_ : 편집기파일 안에 있는 코드 수행
   - 관리자권한으로 실행하지 않으면 다른 곳에 저장됨
   - 관리자권한으로 실행하면 [oraclexe-product- server - bin]에 저장됨
+   - SAVE zipcode.txt APPEND;
 - ```set linesize``` _숫자_ : 너비 조절
 - ```set pagesize``` _숫자_ : 한페이지에 숫자만큼 row가 배치되도록 설정(디폴트 : 14줄이 1페이지임)
 
@@ -163,7 +164,8 @@ SELECT ename FROM emp WHERE ename LIKE '%a%';
 
 
 # SELECT
-> 데이터베이스로부터 저장되어 있는 데이터를 검색하는데 사용됨
+- 데이터베이스로부터 저장되어 있는 데이터를 검색하는데 사용됨  
+```
 SELECT 전체검색 or 원하는 데이터만 검색
 FROM table명(데이터가 저장된 위치)
 [
@@ -173,7 +175,7 @@ FROM table명(데이터가 저장된 위치)
     3. ORDER BY : 정렬
        (ASC : 올림차순 / DESC : 내림차순)
 ]
-
+```
 
 ## 필수조건
 ```
@@ -229,7 +231,11 @@ ORDER BY 컬럼명(ASC|DESC)
   - 옵션들의 순서 틀리면 오류발생
 
 ### WHERE : 조건검색(자바의 if조건문과 같은 용도)
-- ```WHERE``` _컬럼명_ _연산자_ _값_
+- 형식 : ```WHERE``` _컬럼명_ _연산자_ _값_
+    - 날짜, 문자는 작은 따옴표(' ') 안에 작성해야 함
+    - 숫자는 작은따옴표(' ')를 사용하지 않음
+    - 값은 대소문자를 구분한다.(명령어는 구분X)
+
 ```
 -- 80년도에 입사한 사람 찾기
 SQL> select ename, sal,hiredate from emp where hiredate>='80/01/01' and hiredate<='80/12/31';
@@ -242,17 +248,37 @@ WHERE ename>'KING';
 
 -- 이름중에 알파벳순서가 K보다 앞인 사람 찾기
 WHERE ename<'KING';
-````
-    - 날짜, 문자는 작은 따옴표(' ') 안에 작성해야 함
-    - 숫자는 작은따옴표(' ')를 사용하지 않음
-    - 값은 대소문자를 구분한다.(명령어는 구분X)
+```
 
-#### WHERE문장을 사용하기 위해서 반드시 필요한 연산자
 
-- ```산술연산자``` : + , - , * , /
-  - ```/```
+
+
+### WHERE문장을 사용하기 위해서 반드시 필요한 연산자
+> 산술연산자 : SELECT 뒤에서 사용  
+> 나머지 연산자 : WHERE 뒤에서 사용
+
+#### 산술연산자 : ```+``` , ```-``` , ```*``` , ```/```
+- NULL값일때는 연산처리가 불가함
+```
+-- NULL값을 처리하지 않고 더한 경우
+SQL> SELECT ename,sal,comm,sal+comm FROM emp;
+ENAME                       SAL       COMM   SAL+COMM
+-------------------- ---------- ---------- ----------
+SMITH                       800
+ALLEN                      1600        300       1900
+
+-- NULL값을 처리하여 더한 경우
+SQL> SELECT ename,sal,comm,sal+NVL(comm,0) FROM emp;
+ENAME                       SAL       COMM SAL+NVL(COMM,0)
+-------------------- ---------- ---------- ---------------
+SMITH                       800                        800
+ALLEN                      1600        300            1900
+```
+
+- ```/```
     - 0으로 나눌 경우에 오류 발생함
     - 무조건 결과값이 실수로 나온다(5/2=2.5)
+    - WHERE문장 뒤에 쓰는 것이 아니라 SELECT 뒤에서 사용 (true/false로 결과가 나오는 연산이 아니기 때문에)
 ```
 SQL> SELECT ename "이름", sal "급여" , sal*12 "연봉" FROM emp;
 
@@ -262,65 +288,220 @@ SMITH                       800       9600
 ALLEN                      1600      19200
 ```
 
-- ```비교연산자```
-  - ```=``` : 같다
-  - ```!=``` , ```<>``` , ```^=``` : 같지 않다.
-  - ```<``` : 작다
-  - ```>``` : 크다
-  - ```<=``` : 작거나 같다
-  - ```>=``` : 크거나 같다
-  - 오라클에서는 비교연산자로 문자열이나 날짜를 비교할 수 있다.(자바에서는 equals(),compare()를 사용하지 않으면 불가능)
+#### 비교연산자
+- 오라클에서는 비교연산자로 문자열이나 날짜를 비교할 수 있다.
+  - 자바에서는 equals(),compare()를 사용하지 않으면 불가능
 
-- ```논리연산자``` : 두 개의 조건을 비교할 때 사용함
-  - 자바에서는 ```&&``` , ```||```의 역할
-  - 오라클에서 ```&```는 Scanner , ```||```는 문자열 결합 역할을 담당함
-  - OR : 둘 중에 한 개가 true면 true
-  - AND : 둘 다 true이면 true
+- ```=``` : 같다
+    - 연산자 뒷부분이 문자열일 경우에 대소문자 구분
+    - 연산자 뒷부분이 문자열이나 날짜일 경우에는 작은따옴표(' ')를 사용한다.
+    - WHERE 문장 안에서는 비교연산자 , WHERE문장 밖에서는 **대입연산자**로 쓰임(업데이트할때)
 
-- ```NULL``` : 아예 값이 없는 것
-  - 오라클에서 null과 연산하면 null값이 나온다(10+null=null)
-  - NULL값일 경우에 처리하는 연산자 : ```IS NULL```
-  - NULL값이 아닐 경우에 처리하는 연산자 : ```IS NOT NULL```
-
-- ```IN``` : OR가 여러개일 경우에 대체하는 연산자
 ```
-SQL> deptno=10 OR deptno=20 OR deptno=30;
-SQL> IN(10,20,30);
+-- 사원중에 급여가 3000인 사원 모두 출력하기
+SQL> SELECT * FROM emp WHERE sal=3000;
+
+-- 사원중에 급여가 1500인 사람의 이름, 입사일,급여 출력하기
+SQL> SELECT ename,hiredate,sal FROM emp WHERE sal=1500;
+
+-- 사원중에 이름이 SCOTT인 사람의 이름, 입사일,직위,급여 출력하기
+SQL> select ename,hiredate,job,sal from emp where ename='SCOTT';
+SQL> select ename,hiredate,job,sal from emp where ename='scott'; // 값 소문자 ERROR
+
+-- 사원 중에 직위가 MANAGER인 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE JOB='MANAGER';
+
+-- 입사일이 1982-12-9인 사원의 이름,입사일,급여 출력
+SQL> SELECT ename,hiredate,sal FROM emp WHERE hiredate='82/12/09'; // 날짜 작은따옴표 사이에
+
 ```
 
 
-- ```BETWEEN ~ AND``` : 기간이나 범위를 구할 때 사용
-  - 기간 , 범위
+
+- ```!=``` , ```<>``` , ```^=``` : 같지 않다.
+```
+-- JOB이 CLERK이 아닌 사람의 이름,직위 출력
+SQL> SELECT ENAME,JOB FROM EMP WHERE JOB!='CLERK';
+SQL> SELECT ENAME,JOB FROM EMP WHERE JOB<>'CLERK';
+SQL>  SELECT ENAME,JOB FROM EMP WHERE JOB^='CLERK';
+```
+
+
+
+- ```<``` : 작다
+```
+-- 사원중에 급여가 1500보다 작은 사원의 이름,급여 출력
+SQL> SELECT ENAME,SAL FROM emp WHERE sal<1500;
+
+-- 입사일이 82/12/09보다 먼저 입사한 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE hiredate<'82/12/09'; // 날짜도 비교연산자 사용 가능 , 작은따옴표 사용
+
+```
+
+ - ```>``` : 크다
+
+```
+-- 입사일이 82/12/09보다 늦게 입사한 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE hiredate>'82/12/09'; // 날짜도 비교연산자 사용 가능 , 작은따옴표 사용
+
+```
+
+- ```<=``` : 작거나 같다
+
+- ```>=``` : 크거나 같다
+  
+
+#### 논리연산자 : 두 개의 조건을 비교할 때 사용함
+
+||AND|OR|
+|---|--|--|
+|TT|T|T|
+|TF|F|T|
+|FT|F|T|
+|FF|F|F|
+
+> 자바에서는 ```&&``` , ```||```의 역할    
+> 오라클에서 ```&```는 Scanner , ```||```는 문자열 결합 역할을 담당함
+
+- ```OR``` : 둘 중에 한 개가 true면 true
+- ```AND``` : 둘 다 true이면 true
+    - 범위 , 기간이 포함하는 경우에 사용
+```
+-- 급여가 1500이상 3000이하인 사람의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE sal>=1500 AND sal<=3000;
+
+-- 급여가 1500이상 또는 3000미만인 사람의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE sal>=1500 OR sal<=3000;
+```
+
+
+#### ```NULL``` : 아예 값이 없는 것
+- ```IS NULL``` : NULL값일 경우에 처리하는 연산자
+
+```
+-- 성과급이 없는 사원의 모든 정보
+SQL> SELECT * FROM emp WHERE comm IS NULL;
+
+-- 사수가 없는 직원의 이름,입사일,직위 출력
+SQL> SELECT ename,hiredate,job FROM emp WHERE mgr IS NULL;
+```
+
+- ```IS NOT NULL``` : NULL값이 아닐 경우에 처리하는 연산자
+
+```
+-- 성과급이 있는 사원의 이름과 성과급 정보 출력
+SQL> SELECT ename,comm FROM emp WHERE comm IS NOT NULL;
+```
+
+- 오라클에서 null과 연산하면 null값이 나온다(10+null=null)
+
+#### ```IN``` : OR가 여러개일 경우에 대체하는 연산자
+- ```IN``` 
+  - 형식 : _칼럼명_ ```IN``` (_조건값1,조건값2,조건값3_);
+
+
+```
+-- 사원중에 부서가 10 또는 20인 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE deptno=10 OR deptno=20;
+SQL> SELECT * FROM emp WHERE deptno IN(10,20);
+
+-- 사원중에 JOB이 MANAGER OR CLERK인 직원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE job IN('MANAGER','CLERK');
+SQL> SELECT * FROM emp WHERE job IN('MANAGER'OR'CLERK'); // OR 쓰면 IN과 중복 error
+
+-- 직원중에 hiredate가 '81/06/09','81/11/17','82/01/23'인 사람의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE hiredate IN('81/06/09','81/11/17','82/01/23');
+```
+
+- 부정형 : _칼럼명_ ```NOT IN``` (_조건값1,조건값2,조건값3_);
+
+```
+-- 사원중에 부서가 10 또는 20이 아닌 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE deptno NOT IN(10,20);
+```
+
+
+
+#### ```BETWEEN ~ AND ~ ``` : 기간이나 범위를 구할 때 사용
+- 속도가 비교연산자보다 느림
+- 문자열, 날짜도 처리 가능함
 ```
 // JAVA
 sal>=100 && sal<=3000
 // ORACLE
 sal BETWEEN 100 AND 3000
+sal>=100 AND sal<=3000
+```
+
+```
+-- 1981년에 입사한 모든 사원의 정보를 출력
+SQL> SELECT * FROM emp WHERE hiredate BETWEEN '81/01/01' AND '81/12/31'; // 날짜도 포함해서 처리 가능
+
+-- 알파벳순으로 정렬했을때 'ADAMS'와 'KING'사이에 있는 이름 출력
+SQL> SELECT ename FROM emp WHERE ename BETWEEN 'ADAMS' AND 'KING'; // 문자도 포함해서 처리 가능
+```
+
+- 부정형 : ```NOT BETWEEN ~ AND ~ ```
+```
+-- 1981년에 입사하지 않은 모든 사원의 정보를 출력
+SQL> SELECT * FROM emp WHERE hiredate NOT BETWEEN '81/01/01' AND '81/12/31';
 ```
 
 
 
-- ```LIKE``` : 유사문자열 찾기
-  - % : 문자열 
-  - _ : 한개문자
+#### ```LIKE``` : 유사문자열 찾기
+- 포함문자, 시작문자 , 끝 , 글자수 찾는 경우에 사용
+- 형식 : ```WHERE``` _컬럼명_ ```LIKE``` ```'%``` _찾을문자_ ```%'```  
+
+- ```%``` : 문자열 , 찾을 문자의 글자수를 모르는 경우
+  - 'A%'    : A로 시작하는 모든 문자열     (자바 : startsWith()와 유사)
+  - '%A'    : A로 끝나는 모든 문자열       (자바 : endsWith()와 유사)
+  - '%A%'   : A를 포함하고 있는 모든 문자열 (자바 : contains()와 유사)
 
 ```
-'A%'    // A로 시작하는 모든 문자열 (자바 : startsWith()와 유사)
-'%A'    // A로 끝나는 모든 문자열   (자바 : endsWith()와 유사)
-'%A%'   // A를 포함하고 있는 모든 문자열 (자바 : contains()와 유사)
-'_A'    // A로 끝난 2글자의 문자열
-'__C__' // 가운데 C가 들어간 5글자의 문자열
+-- 이름이 A로 시작하는 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE ename LIKE 'A%';
+
+-- 이름이 S로 끝나는 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE ename LIKE '%S';
+
+-- 이름이 K를 포함하는 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE ename LIKE '%K%';
+
+-- 동에서 신촌을 포함하는 동 출력
+SQL> SELECT dong FROM zipcode WHERE dong LIKE '%신촌%';
+
+-- 82년에 입사한 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE hiredate LIKE '82%';
+```
 
 
-### GROUP BY
-- ```GROUP BY``` : 그룹별 처리
+- ```_``` : 한글자(한글,숫자,알파벳 전부 가능) , 글자수를 아는 경우
+  - '_A'    : A로 끝난 2글자의 문자열
+  - '__C__' : 가운데 C가 들어간 5글자의 문자열
 
-### WHERE
-- ```HAVING``` : 그룹 조건
+```
+-- 이름이 5글자이고, 가운데 O가 있는 사원의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE ename LIKE '__O__';
+
+-- 이름이 4글자인 사람의 모든 정보 출력
+SQL> SELECT * FROM emp WHERE ename LIKE '____';
+```
+
+
+
+
+
+
+
+
+
+### ```GROUP BY``` : 그룹별 처리
+
+### ```HAVING``` : 그룹 조건
   - GROUP BY가 쓰이지 않았다면 존재할 수 없음
 
-### WHERE
-- ```ORDER BY``` : 정렬
+### ```ORDER BY``` : 정렬
   - 속도가 느려서 주로 INDEX사용
   - DESC : 내림차순
   - ASC : 오름차순(생략가능)
