@@ -166,8 +166,10 @@ SELECT ename FROM emp WHERE ename LIKE '%a%';
 # SELECT
 - 데이터베이스로부터 저장되어 있는 데이터를 검색하는데 사용됨  
 ```
+-- 필수조건
 SELECT 전체검색 or 원하는 데이터만 검색
 FROM table명(데이터가 저장된 위치)
+-- 옵션조건
 [
     1. WHERE (조건) : 일반 사용자가 요청한 데이터 검색
     2. GROUP BY : 지정된 그룹별로 데이터 처리
@@ -502,13 +504,39 @@ SQL> SELECT * FROM emp WHERE ename LIKE '____';
   - GROUP BY가 쓰이지 않았다면 존재할 수 없음
 
 ### ```ORDER BY``` : 정렬
-  - 속도가 느려서 주로 INDEX사용
-  - DESC : 내림차순
-  - ASC : 오름차순(생략가능)
-  - 오라클은 1번부터 시작됨
+- 순서 : 맨 마지막 줄에 쓰임
+- 형식 : ```ORDER BY``` _컬럼명_ ```ASC```or```DESC```
+- 속도가 느려서 주로 INDEX사용
+- 오라클 기본 출력순서는 데이터가 저장된 순서임
+- 오라클 번호는 0번이 아닌 1번부터 시작됨  
+
+- ```DESC``` : 내림차순
+```
+-- 급여순으로 내림차순 정렬
+SQL> SELECT ename,sal FROM emp ORDER BY sal DESC;
+
+ENAME                       SAL
+-------------------- ----------
+KING                       5000
+FORD                       3000
+
+-- 2중정렬 : sal(2)이 같은 값이 존재하면 그 부분만 ename(1)순으로 재정렬
+SQL> SELECT ename,sal FROM emp ORDER BY sal DESC,ename DESC;
+SQL> SELECT ename,sal FROM emp ORDER BY 2 DESC,1 DESC;
+
+-- 2중정렬 : 부서 번호별로 정렬 + 부서 내에서 급여별로 재정렬
+SELECT ename,sal,deptno FROM emp ORDER BY deptno ASC,sal DESC;
 
 ```
-SQL> SELECT ename,sal FROM emp ORDER BY sal; // ORDER BY 뒤에 sal 대신 2로 입력해도 됨(ename은 1)
+
+
+- ```ASC``` : 오름차순(디폴트 , ORDER BY만 쓰고 생략가능)
+
+```
+-- 급여순으로 오름차순 정렬
+SQL> SELECT ename,sal FROM emp ORDER BY sal ASC;
+SQL> SELECT ename,sal FROM emp ORDER BY sal; // ASC는 생략 가능
+SQL> SELECT ename,sal FROM emp ORDER BY 2;   // sal 대신 2로 입력해도 됨(ename은 1)
 
 ENAME                       SAL
 -------------------- ----------
