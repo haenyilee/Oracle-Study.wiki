@@ -72,7 +72,7 @@ class DeptVO
 ```
 
 
-#### 문자형
+### 문자형
 > 자바 : String
 
 |유형| 오라클|자바|
@@ -92,7 +92,7 @@ class DeptVO
   - 많은 양의 데이터 저장이 가능하기 때문에 줄거리, 뉴스, 자기소개 등에 쓰이는 데이터형임
   - 가변형이기 때문에 들어온 갯수만큼 메모리 지정해줌
 
-#### 숫자형
+### 숫자형
 > 자바 : int, double
 - NUMBER(4) 
   - 정수형
@@ -101,13 +101,13 @@ class DeptVO
   - 정수 OR 실수형
   - ( ) 안 뒤에 숫자는 소수점 자리수 
 
-#### 날짜형
+### 날짜형
 > 자바 : java.util.Date
 - DATE
 - TIMESTAMP
   - 운동 경기할때 주로 사용되는 시간단위
 
-#### 기타형
+### 기타형
 > 자바 : java.io.InputStream
 
 - BFILE
@@ -120,23 +120,23 @@ class DeptVO
 
 # SQL언어
 ![](https://media.geeksforgeeks.org/wp-content/uploads/sql-commands.jpg)
-- DCL : 데이터 제어 , 접근권한 주고 뺏기(DBA들의 권한)
+### DCL : 데이터 제어 , 접근권한 주고 뺏기(DBA들의 권한)
   - GRANT : 권한 부여
     - (예) GRANT CREATE VIEW TO _hr_ : hr에게 view를 생성할 수 있는 권한을 주겠다
   - REVOKE : 권한 해제
-- DML : 데이터 조작어
+### DML : 데이터 조작어
   - SELECT : 데이터 검색 (DQL : 질의어)
   - INSERT : 데이터 추가
   - UPDATE : 데이터 수정
   - DELETE : 데이터 삭제(ROW 한줄씩)
-- DDL : 데이터 정의어
+### DDL : 데이터 정의어
   - DBA : table, view, sequence, PL/SQL
   - CREATE : 생성
   - DROP : 삭제(파일 삭제)
   - ALTER : 수정
   - RENAME : 이름변경
   - TRUNCATE : 잘라내기(파일 유지)
-- TCL : 트랜잭션 제어(일괄처리)
+### TCL : 트랜잭션 제어(일괄처리)
   - COMMIT : 정상수행
   - ROLLBACK : 취소(*이미 저장되면 취소 못함)
 
@@ -163,7 +163,6 @@ SELECT ename FROM emp WHERE ename LIKE '%a%';
 > 데이터베이스로부터 저장되어 있는 데이터를 검색하는데 사용됨
 
 ## 필수조건
-#### 형식
 ```
 SELECT() FROM (table명 , view명 , SELECT~~)
 ```
@@ -174,17 +173,20 @@ SELECT() FROM (table명 , view명 , SELECT~~)
 
 - FROM 뒤에 들어갈 수 있는 내용
   - table명 , view명 , SELECT~~
-#### 활용
-  - 전체 가져오기
+
+### 전체 가져오기
+
 ```
 select * from emp;
 ```
   - 원하는 컬럼만 가져오기
+
 ```
 SELECT empno, ename, hiredate, job,sal FROM emp;
 ```
   - || : 문자열 결합
   - 작은따옴표(' ') : 문자열 처리
+
 ```
 SQL> SELECT ename ||'님의 이번달 급여는 '||sal||'입니다' FROM emp;
 
@@ -204,7 +206,6 @@ SQL> SELECT empno "사번", ename "이름", hiredate "입사일", sal "급여",c
 
 
 ## 옵션조건
-#### 형식
 ```
 WHERE 조건(if) 
 GROUP BY 그룹컬럼
@@ -212,7 +213,8 @@ HAVING 그룹 조건
 ORDER BY 컬럼명(ASC|DESC)
 ```
   - 옵션들의 순서 틀리면 오류발생
-#### 활용
+
+### WHERE
 - ```WHERE``` : 조건검색(자바의 if와 같은 용도)
 ```
 -- 80년도에 입사한 사람 찾기
@@ -225,14 +227,20 @@ SMITH                       800 80/12/17
     - 날짜, 문자는 작은 따옴표(' ') 안에 작성해야 함
     - 숫자는 작은따옴표(' ')를 사용하지 않음
 
+### WHERE
 - ```GROUP BY``` : 그룹별 처리
+
+### WHERE
 - ```HAVING``` : 그룹 조건
   - GROUP BY가 쓰이지 않았다면 존재할 수 없음
+
+### WHERE
 - ```ORDER BY``` : 정렬
   - 속도가 느려서 주로 INDEX사용
   - DESC : 내림차순
   - ASC : 오름차순(생략가능)
   - 오라클은 1번부터 시작됨
+
 ```
 SQL> SELECT ename,sal FROM emp ORDER BY sal; // ORDER BY 뒤에 sal 대신 2로 입력해도 됨(ename은 1)
 
