@@ -463,9 +463,9 @@ SQL> SELECT * FROM emp WHERE hiredate NOT BETWEEN '81/01/01' AND '81/12/31';
   - '%A%'   : A를 포함하고 있는 모든 문자열 (자바 : contains()와 유사)
   - '%'||?||'%' : 무슨데이터 들어갈지 모르는 경우(1개)
   - '%'||?,?||'%' : 무슨데이터 들어갈지 모르는 경우(2개)  
-[like 연산자의 변수 처리 및 예제](https://oingbong.tistory.com/112)
-[?의 역할 : preparedStatement](https://cocodo.tistory.com/11)
-[LIKE와 preparedStatement](http://cocagolau.blogspot.com/2014/04/sql-prepared-statement-like.html)
+[like 연산자의 변수 처리 및 예제](https://oingbong.tistory.com/112)  
+[?의 역할 : preparedStatement](https://cocodo.tistory.com/11)  
+[LIKE와 preparedStatement](http://cocagolau.blogspot.com/2014/04/sql-prepared-statement-like.html)  
 
 
 ```
