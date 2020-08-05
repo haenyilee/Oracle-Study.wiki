@@ -140,6 +140,7 @@ class DeptVO
   - COMMIT : 정상수행
   - ROLLBACK : 취소(*이미 저장되면 취소 못함)
 
+
 # SQL문 작성 방법
 - 대소문자 구분X
   - 저장된 데이터는 대소문자를 구분하지만 명령어는 대소문자 구분하지 않음
@@ -152,6 +153,7 @@ SELECT ename FROM emp WHERE ename LIKE '%a%';
 - 여러 줄에 입력할 수 있음
 - 마지막 절의 끝에 ';'을 통해 명령이 끝났음을 표시함
 
+
 # DML : 데이터 조작어
 - SELECT : 데이터 검색
 - INSERT : 데이터 추가
@@ -161,6 +163,16 @@ SELECT ename FROM emp WHERE ename LIKE '%a%';
 
 # SELECT
 > 데이터베이스로부터 저장되어 있는 데이터를 검색하는데 사용됨
+SELECT 전체검색 or 원하는 데이터만 검색
+FROM table명(데이터가 저장된 위치)
+[
+    1. WHERE (조건) : 일반 사용자가 요청한 데이터 검색
+    2. GROUP BY : 지정된 그룹별로 데이터 처리
+       HAVING : 그룹별 조건
+    3. ORDER BY : 정렬
+       (ASC : 올림차순 / DESC : 내림차순)
+]
+
 
 ## 필수조건
 ```
@@ -226,6 +238,15 @@ SMITH                       800 80/12/17
 ````
     - 날짜, 문자는 작은 따옴표(' ') 안에 작성해야 함
     - 숫자는 작은따옴표(' ')를 사용하지 않음
+
+#### WHERE문장을 사용하기 위해서 반드시 필요한 연산자
+- 산술연산자
+- 비교연산자
+- 논리연산자
+- NULL
+- IN
+- BETWEEN ~ AND
+- LIKE
 
 ### WHERE
 - ```GROUP BY``` : 그룹별 처리
