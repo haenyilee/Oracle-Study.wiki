@@ -500,12 +500,12 @@ SQL> SELECT * FROM emp WHERE ename LIKE '____';
 
 
 
-### DML_SELECT_옵션조건_WHERE | ```GROUP BY``` : 그룹별 처리
+### DML_SELECT_옵션조건 | ```GROUP BY``` : 그룹별 처리
 
-### DML_SELECT_옵션조건_WHERE | ```HAVING``` : 그룹 조건
+### DML_SELECT_옵션조건 | ```HAVING``` : 그룹 조건
   - GROUP BY가 쓰이지 않았다면 존재할 수 없음
 
-### DML_SELECT_옵션조건_WHERE | ```ORDER BY``` : 정렬
+### DML_SELECT_옵션조건 | ```ORDER BY``` : 정렬
 - 순서 : 맨 마지막 줄에 쓰임
 - 형식 : ```ORDER BY``` _컬럼명_ ```ASC```or```DESC```
 - 속도가 느려서 주로 INDEX사용
@@ -546,7 +546,22 @@ SMITH                       800
 JAMES                       950
 ADAMS                      1100
 ```
+## 집합연산자
+- 컬럼이 같아야 사용할 수 있음
 
+- ```UNION```
+  - 합집합
+  - 중복값(교집합) 제거
+
+- ```UNION ALL```
+  - A+B
+  - 중복값(교집합) 제거 X
+
+- ```INTERSECT```
+  - 교집합
+- ```MINUS A-B```
+  - 차집합
+- ```MINUS B-A```
 
 
 
