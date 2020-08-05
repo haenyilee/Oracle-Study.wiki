@@ -257,11 +257,11 @@ WHERE ename<'KING';
 
 
 
-### DML_SELECT_옵션조건_WHERE | WHERE문장을 사용하기 위해서 반드시 필요한 연산자
+##  WHERE문장을 사용하기 위해서 반드시 필요한 연산자
 > 산술연산자 : SELECT 뒤에서 사용  
 > 나머지 연산자 : WHERE 뒤에서 사용
 
-#### DML_SELECT_옵션조건_WHERE_연산자 | 산술연산자 : ```+``` , ```-``` , ```*``` , ```/```
+### DML_SELECT_옵션조건_WHERE_연산자 | 산술연산자 : ```+``` , ```-``` , ```*``` , ```/```
 - NULL값일때는 연산처리가 불가함
 ```
 -- NULL값을 처리하지 않고 더한 경우
@@ -292,7 +292,7 @@ SMITH                       800       9600
 ALLEN                      1600      19200
 ```
 
-#### DML_SELECT_옵션조건_WHERE_연산자 | 비교연산자
+### DML_SELECT_옵션조건_WHERE_연산자 | 비교연산자
 - 오라클에서는 비교연산자로 문자열이나 날짜를 비교할 수 있다.
   - 자바에서는 equals(),compare()를 사용하지 않으면 불가능
 
@@ -355,7 +355,7 @@ SQL> SELECT * FROM emp WHERE hiredate>'82/12/09'; // 날짜도 비교연산자 �
 - ```>=``` : 크거나 같다
   
 
-#### DML_SELECT_옵션조건_WHERE_연산자 | 논리연산자 : 두 개의 조건을 비교할 때 사용함
+### DML_SELECT_옵션조건_WHERE_연산자 | 논리연산자 : 두 개의 조건을 비교할 때 사용함
 
 ||AND|OR|
 |---|--|--|
@@ -379,7 +379,7 @@ SQL> SELECT * FROM emp WHERE sal>=1500 OR sal<=3000;
 ```
 
 
-#### DML_SELECT_옵션조건_WHERE_연산자 | ```NULL``` : 아예 값이 없는 것
+### DML_SELECT_옵션조건_WHERE_연산자 | ```NULL``` : 아예 값이 없는 것
 - ```IS NULL``` : NULL값일 경우에 처리하는 연산자
 
 ```
@@ -399,7 +399,7 @@ SQL> SELECT ename,comm FROM emp WHERE comm IS NOT NULL;
 
 - 오라클에서 null과 연산하면 null값이 나온다(10+null=null)
 
-#### DML_SELECT_옵션조건_WHERE_연산자 | ```IN``` : OR가 여러개일 경우에 대체하는 연산자
+### DML_SELECT_옵션조건_WHERE_연산자 | ```IN``` : OR가 여러개일 경우에 대체하는 연산자
 - ```IN``` 
   - 형식 : _칼럼명_ ```IN``` (_조건값1,조건값2,조건값3_);
 
@@ -426,7 +426,7 @@ SQL> SELECT * FROM emp WHERE deptno NOT IN(10,20);
 
 
 
-#### DML_SELECT_옵션조건_WHERE_연산자 | ```BETWEEN ~ AND ~ ``` : 기간이나 범위를 구할 때 사용
+### DML_SELECT_옵션조건_WHERE_연산자 | ```BETWEEN ~ AND ~ ``` : 기간이나 범위를 구할 때 사용
 - 속도가 비교연산자보다 느림
 - 문자열, 날짜도 처리 가능함
 ```
@@ -453,7 +453,7 @@ SQL> SELECT * FROM emp WHERE hiredate NOT BETWEEN '81/01/01' AND '81/12/31';
 
 
 
-#### DML_SELECT_옵션조건_WHERE_연산자 | ```LIKE``` : 유사문자열 찾기
+### DML_SELECT_옵션조건_WHERE_연산자 | ```LIKE``` : 유사문자열 찾기
 - 포함문자, 시작문자 , 끝 , 글자수 찾는 경우에 사용
 - 형식 : ```WHERE``` _컬럼명_ ```LIKE``` ```'%``` _찾을문자_ ```%'```  
 
