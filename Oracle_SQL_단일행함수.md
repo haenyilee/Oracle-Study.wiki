@@ -200,8 +200,21 @@ HELLO ORACLE########
   - 지정한 문자를 제거할 수 있다.
   - 형식 : LTRIM('문자열' , '지정한문자')
   - ```TRIM``` : 양쪽 시작부터 다른 문자나오기 전까지 지정한 문자를 제거
+```
+- 양쪽의 B삭제하기
+방법(1) SQL> SELECT TRIM('B' FROM'BBBaaAAB') FROM DUAL;
+방법(2) SQL> SELECT RTRIM(LTRIM('BBBaaAAB','B'),'B')FROM DUAL;
+```
 
   - ```RTRIM``` : 오른쪽 시작부터 다른 문자나오기 전까지 지정한 문자를 제거
+```
+- 맨 오른쪽이 B로 시작하는 경우 오른쪽 A삭제하기
+SQL> SELECT RTRIM('aaaaaaaaAAAAABAAAABBB','A') FROM DUAL;
+
+RTRIM('AAAAAAAAAAAAABAAAABBB','A')
+------------------------------------------
+aaaaaaaaAAAAABAAAABBB
+```
 
   - ```LTRIM``` : 왼쪽 시작부터 다른 문자나오기 전까지 지정한 문자를 제거
 
@@ -223,20 +236,8 @@ LTRIM('ABAAAA'
 
 -- 공백을 제거하고 처리하기
 SELECT LTRIM(LTRIM(' ABAAAA'),'A') FROM DUAL;
+```
 
-
-- 맨 오른쪽이 B로 시작하는 경우 오른쪽 A삭제하기
-SQL> SELECT RTRIM('aaaaaaaaAAAAABAAAABBB','A') FROM DUAL;
-
-RTRIM('AAAAAAAAAAAAABAAAABBB','A')
-------------------------------------------
-aaaaaaaaAAAAABAAAABBB
-
-
-
-- 양쪽의 B삭제하기
-방법(1) SQL> SELECT TRIM('B' FROM'BBBaaAAB') FROM DUAL;
-방법(2) SQL> SELECT RTRIM(LTRIM('BBBaaAAB','B'),'B')FROM DUAL;
 
 
 -- 이름중에 왼쪽 A를 모두 제거해서 출력
@@ -244,20 +245,8 @@ SQL> SELECT ename "원본" , LTRIM(ename,'A')FROM emp;
 
 원본                 LTRIM(ENAME,'A')
 -------------------- --------------------
-SMITH                SMITH
 ALLEN                LLEN
-WARD                 WARD
-JONES                JONES
-MARTIN               MARTIN
-BLAKE                BLAKE
-CLARK                CLARK
-SCOTT                SCOTT
-KING                 KING
-TURNER               TURNER
 ADAMS                DAMS
-JAMES                JAMES
-FORD                 FORD
-MILLER               MILLER
 ```
 
 # 숫자 관련 함수들
