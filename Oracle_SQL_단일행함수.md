@@ -1,4 +1,4 @@
-# 단일행함수 VS 복수행함수
+## 단일행함수 VS 복수행함수
 - 단일행함수 : 한줄씩(ROW) 바꿔나가는 함수
   - 예) 한줄씩 검색해서 NULL값을 없애라(변환함수)
 - 복수행함수 : 전체 ROW를(열)를 대상으로 데이터를 가져오는 함수
@@ -59,8 +59,6 @@ HelloOracle               HelloOracle
 -- 1의 자리부터 3글자 자르시오
 SQL> SELECT SUBSTR('HELLO ORACLE',1,3) FROM DUAL;
 
-SUBSTR
-------
 HEL
 ```
 
@@ -70,6 +68,8 @@ HEL
 SELECT * FROM emp WHERE SUBSTR(hiredate,4,2)>=12;
 ```
 
+    - 날짜 자릿수 셀때 ```/```도 포함해야함
+      - 예) 81/12/03 에서 일자만 추출하려면 7번째글자(0)부터 2글자 출력해야함
 
 ```
 -- 3일에 입사한 사원의 모든 정보 출력
@@ -82,14 +82,10 @@ SQL> SELECT * FROM emp WHERE SUBSTR(hiredate,7,2)=03;
 ```
 
 
-  - 날짜 자릿수 셀때 ```/```도 포함해야함
-    - 예) 81/12/03 에서 일자만 추출하려면 7번째글자(0)부터 2글자 출력해야함
-
-
 
 ```
 -- 이름중에 3번째 자리가 A인 사원의 모든 정보 출력
-방법1) SQL> SELECT * FROM emp WHERE SUBSTR(ename,3,1)='A';
+방법1) SQL> SELECT * FROM emp WHERE SUBSTR(ename,3,1)='A'; // 1은 생략 가능
 방법2) SQL> SELECT * FROM emp WHERE  ename LIKE '__A%';
 
      EMPNO ENAME                JOB                       MGR HIREDATE        SAL       COMM     DEPTNO
@@ -99,8 +95,10 @@ SQL> SELECT * FROM emp WHERE SUBSTR(hiredate,7,2)=03;
       7876 ADAMS                CLERK                    7788 83/01/12       1100                    20
 ```
 
-- ```INSTR``` : 특정 문자위치 찾기 ≒ indexOf()
-  - 형식 : INSTR _( ' 찾아질문자 ' , ' 찾을문자 ' , 시작위치 , 찾을 문자의 순서 )
+
+- ```INSTR``` : 특정 문자위치 찾기 
+  - Java의 indexOf()와 유사함
+  - 형식 : INSTR _( ' 찾아질문자 ' , ' 찾을문자 ' , 시작위치 , 찾을 문자의 순서 )_
     - 찾을 문자의 순서가 첫번째일경우(첫번째 나오는 '찾을문자'의 자리수를 출력하고 싶다면), 1은 생략 가능
   - 출력내용 : 찾은 문자의 자릿수
 
@@ -118,14 +116,14 @@ INSTR('A/B/C/D/E/F','/',1,3)
 
 ## 기타함수
 
-```
-SQL> SELECT ename,LENGTH(ename),LENGTHB(ename) FROM emp;
+- ```LENGTH``` : 문자의 갯수 카운트
 
-ENAME                LENGTH(ENAME) LENGTHB(ENAME)
--------------------- ------------- --------------
-SMITH                            5              5
-ALLEN                            5              5
-WARD                             4              4
+```
+SQL> SELECT LENGTH('HONG'),LENGTH('홍길동') FROM DUAL;
+
+LENGTH('HONG') LENGTH('홍길동')
+-------------- ----------------
+             4                3
 ```
 
 ```
@@ -144,18 +142,12 @@ ADAMS
 JAMES
 ```
 
-- ```LENGTH``` : 문자의 갯수 카운트
-```
-SQL> SELECT LENGTH('HONG'),LENGTH('홍길동') FROM DUAL;
-
-LENGTH('HONG') LENGTH('홍길동')
--------------- ----------------
-             4                3
-```
 
 - ```LENGTHB``` : Byte 갯수 카운트
   - 한글은 한글자를 3Byte로 인식
   - 자주 쓰이지 않음
+
+
 ```
 SQL> SELECT LENGTHB('HONG'),LENGTHB('홍길동') FROM DUAL;
 
@@ -163,6 +155,9 @@ LENGTHB('HONG') LENGTHB('홍길동')
 --------------- -----------------
               4                 9
 ```
+
+
+
 
 - ```LPAD``` : 왼쪽부터 글자를 대체
 
@@ -184,6 +179,7 @@ SQL> SELECT ename, RPAD(SUBSTR(ename,1,2),LENGTH(ename),'*') FROM emp;
 - LPAD와 RPAD의 특징
   - 지정한 글자수보다 모자라면, 부족한만큼 대체어로 메꿔주어야함(왼쪽 OR 오른쪽에서부터)
   - 만약 출력하고자 하는 글자수가 원글자수보다 짧으면 넘어서는 자릿수의 글자들은 삭제됨
+
 ```
 SQL> SELECT RPAD('HELLO ORACLE',5,'#') FROM DUAL;
 
