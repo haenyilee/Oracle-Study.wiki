@@ -17,7 +17,7 @@
 10. 정렬하여 출력하기 - ORDER BY 절 사용하기
 11. 집합 연산자
 
-## 2장 SQL 단일행 함수를 배웁니다
+## [2장](https://github.com/haenyilee/Oracle_Basic/wiki/Oracle_SQL_단일행함수) SQL 단일행 함수를 배웁니다
 1. 문자 함수
 2. 숫자 관련 함수들
 3. 날짜 관련 함수들
