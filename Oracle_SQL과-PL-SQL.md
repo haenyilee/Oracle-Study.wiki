@@ -1,4 +1,4 @@
-# 0장 공부를 시작하기 전에 미리 알아두세요
+# [0장](https://github.com/haenyilee/Oracle_Basic/wiki/Oracle_%EA%B0%9C%EC%9A%94-%EB%B0%8F-%ED%8A%B9%EC%A7%95) 공부를 시작하기 전에 미리 알아두세요
 1. 미리 알아야 할 몇 가지 중요한 개념
 2. 오라클 데이터베이스 서버에 접속하기
 
