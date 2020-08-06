@@ -27,6 +27,15 @@ SMITH                SMITH                smith                Smith
 
 - ```INITCAP``` : 첫글자만 대문자로 바꿔줌
 
+- ```REPLACE``` : 문자를 변경
+  - 형식 : REPLACE ('문자열' , '찾는문자' , '변경문자')
+```
+-- 이름에 A가 나오면 M으로 변경하기
+SQL> SELECT ename,REPLACE(ename,'A','M') FROM emp;
+
+```
+
+
 ## 제어함수
 
 - ```CONCAT``` : 문자열 결합 = ||
@@ -156,7 +165,6 @@ LENGTHB('HONG') LENGTHB('홍길동')
 ```
 
 - ```LPAD``` : 왼쪽부터 글자를 대체
-  - 지정한 글자수보다 모자라면, 부족한만큼 대체어로 메꿔주어야함(왼쪽에서부터)
 
 ```
 SQL> SELECT LPAD('SCOTT',10,'*') FROM DUAL;
@@ -166,18 +174,94 @@ LPAD('SCOTT',10,'*')
 *****SCOTT
 ```
 
-
 - ```RPAD``` : 오른쪽부터 글자를 대체
-  - 지정한 글자수보다 모자라면, 부족한만큼 대체어로 메꿔주어야함(오른쪽에서부터)
-```
-SQL> SELECT RPAD('SCOTT',10,'*') FROM DUAL;
 
-RPAD('SCOTT',10,'*')
---------------------
-SCOTT*****
+```
+-- 이름 앞 두글자만 제외하고 *로 표시하기
+SQL> SELECT ename, RPAD(SUBSTR(ename,1,2),LENGTH(ename),'*') FROM emp;
 ```
 
+- LPAD와 RPAD의 특징
+  - 지정한 글자수보다 모자라면, 부족한만큼 대체어로 메꿔주어야함(왼쪽 OR 오른쪽에서부터)
+  - 만약 출력하고자 하는 글자수가 원글자수보다 짧으면 넘어서는 자릿수의 글자들은 삭제됨
+```
+SQL> SELECT RPAD('HELLO ORACLE',5,'#') FROM DUAL;
 
+RPAD('HELL
+----------
+HELLO
+
+SQL> SELECT RPAD('HELLO ORACLE',20,'#') FROM DUAL;
+
+RPAD('HELLOORACLE',20,'#')
+----------------------------------------
+HELLO ORACLE########
+```
+
+
+
+- TRIM, RTRIM, LTRIM의 특징
+  - 지정한 문자를 제거할 수 있다.
+  - 형식 : LTRIM('문자열' , '지정한문자')
+  - ```TRIM``` : 양쪽 시작부터 다른 문자나오기 전까지 지정한 문자를 제거
+
+  - ```RTRIM``` : 오른쪽 시작부터 다른 문자나오기 전까지 지정한 문자를 제거
+
+  - ```LTRIM``` : 왼쪽 시작부터 다른 문자나오기 전까지 지정한 문자를 제거
+
+
+-- 맨왼쪽부터 다른글자가 나오기 전까지 A를 모두 제거하기
+SQL> SELECT LTRIM('ABAAAA','A') FROM DUAL;
+
+LTRIM('ABA
+----------
+BAAAA
+
+
+-- 맨 왼쪽에 공백이 있는 경우
+SQL> SELECT LTRIM(' ABAAAA','A') FROM DUAL;
+
+LTRIM('ABAAAA'
+--------------
+ ABAAAA
+
+-- 공백을 제거하고 처리하기
+SELECT LTRIM(LTRIM(' ABAAAA'),'A') FROM DUAL;
+
+
+- 맨 오른쪽이 B로 시작하는 경우 오른쪽 A삭제하기
+SQL> SELECT RTRIM('aaaaaaaaAAAAABAAAABBB','A') FROM DUAL;
+
+RTRIM('AAAAAAAAAAAAABAAAABBB','A')
+------------------------------------------
+aaaaaaaaAAAAABAAAABBB
+
+
+
+- 양쪽의 B삭제하기
+방법(1) SQL> SELECT TRIM('B' FROM'BBBaaAAB') FROM DUAL;
+방법(2) SQL> SELECT RTRIM(LTRIM('BBBaaAAB','B'),'B')FROM DUAL;
+
+
+-- 이름중에 왼쪽 A를 모두 제거해서 출력
+SQL> SELECT ename "원본" , LTRIM(ename,'A')FROM emp;
+
+원본                 LTRIM(ENAME,'A')
+-------------------- --------------------
+SMITH                SMITH
+ALLEN                LLEN
+WARD                 WARD
+JONES                JONES
+MARTIN               MARTIN
+BLAKE                BLAKE
+CLARK                CLARK
+SCOTT                SCOTT
+KING                 KING
+TURNER               TURNER
+ADAMS                DAMS
+JAMES                JAMES
+FORD                 FORD
+MILLER               MILLER
 # 숫자 관련 함수들
 # 날짜 관련 함수들
 # 형 변환 함수
