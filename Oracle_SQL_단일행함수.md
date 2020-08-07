@@ -236,8 +236,6 @@ LTRIM('ABAAAA'
 
 -- 공백을 제거하고 처리하기
 SELECT LTRIM(LTRIM(' ABAAAA'),'A') FROM DUAL;
-```
-
 
 
 -- 이름중에 왼쪽 A를 모두 제거해서 출력
@@ -251,19 +249,141 @@ ADAMS                DAMS
 
 # 숫자 관련 함수들
 - ```ROUND(실수,자리수)``` : 반올림함수
-  - (예) ROUND(23.3354,2) = 23.34 : 소수점 3자리에서 반올림
+  - ROUND(실수,n)이면 소수점 이하 (n+1)번째 숫자를 보고 올림할지, 내림할지 결정해주기
+    - (예) ```ROUND(23.3354, 2)``` : 소수점 이하 두자리 자르기 , 소수점 3자리에서 반올림
+    - (예) ```ROUND(23.3354, 0)``` : 소수점 이하 자르기, 소수점 첫번째 자리에서 반올림
+    - (예) ```ROUND(23.3354,-1)``` : 일의 자리에서 반올림
+
+```
+SQL> SELECT ROUND(23.3354, 2),ROUND(23.3354, 0),ROUND(23.3354,-1) FROM DUAL;
+
+ROUND(23.3354,2) ROUND(23.3354,0) ROUND(23.3354,-1)
+---------------- ---------------- -----------------
+           23.34               23                20
+```
+
 
 - ```TRUNC(실수,자리수)``` : 버림함수
-  - (예) TRUNC(12.7859,3) = 12.785 : 소수점 4자리에서 버림
+  - (예) TRUNC(12.7859,3) : 소수점 4자리에서 버림
+  - (예) TRUNC(987.654,2) : 소수점 3자리에서 버림
+  - (예) TRUNC(987.654,0) : 소수점 1자리에서 버림
+  - 퇴직연금, 급여계산할때 자주 쓰임
+
+```
+SQL> SELECT TRUNC(12.7859,3),TRUNC(987.654,2),TRUNC(987.654,0) FROM DUAL;
+
+TRUNC(12.7859,3) TRUNC(987.654,2) TRUNC(987.654,0)
+---------------- ---------------- ----------------
+          12.785           987.65              987
+```
+
+
 
 - ```CEIL(실수)``` : 올림함수
   - (예) CEIL(12.34) = 13
-  - 자리수 필요없음 : (오류) CEIL(12.34,0) , CEIL(12.34,1)
+```
+SQL> SELECT CEIL(12.7859),CEIL(987.654),CEIL(987.65445) FROM DUAL;
 
-- ```MOD(정수,정수) : 나머지구하기 (Java:```%```)
+CEIL(12.7859) CEIL(987.654) CEIL(987.05445)
+------------- ------------- ---------------
+           13           988             988
+```
+  - 자리수 필요없음 : (오류) CEIL(12.34,0) , CEIL(12.34,1)
+  - 소수점 이하 첫번째 자리가 ```0```이면 오류
+
+
+  - 총 페이지수 구할때 자주 쓰임
+```
+SELECT CEIL(COUNT(*)/10.0) FROM emp;
+> 2 : 10개씩 나눴을 때 총 2페이지
+
+SELECT CEIL(COUNT(*)/7.0) FROM genie_music;
+> 29 : 7개씩 나눴을 때 총 29페이지
+
+```
+
+
+- ```MOD(정수,정수)``` : 나머지구하기 (Java:```%```)
+```
+-- 10을 3으로 나누기
+SELECT MOD(10,3) FROM DUAL;
+> 1 : Java에선 10%3으로 구함
+
+-- emp에서 사번이 짝수인 사원의 사번과 이름을 출력하시오
+SELECT empno,ename FROM emp WHERE MOD(empno,2)=0 ORDER BY empno;
+```
 
 # 날짜 관련 함수들
-# 형 변환 함수
-# 일반 함수
+- ```SYSDATE``` : 시스템의 날짜, 시간
+  - 숫자로 출력되기 때문에 어제, 오늘, 내일날짜 출력이 가능함
+```
+-- 시스템의 오늘 날짜 읽기
+SELECT SYSDATE FROM DUAL;
+> 20/08/07
+
+-- 어제 , 내일, 모레 날짜 구하기
+SELECT SYSDATE-1 "어제",SYSDATE+1 "내일",SYSDATE+2 as "모레" FROM DUAL;
+
+어제     내일     모레
+-------- -------- --------
+20/08/06 20/08/08 20/08/09
+```
+
+- ```MONTHS_BETWEEN``` : 기간의 개월수
+```
+양식 : SELECT ename,MONTHS_BETWEEN(최신날짜,이전날짜)
+```
+
+
+SELECT ename,ROUND(MONTHS_BETWEEN(SYSDATE,hiredate),0),ROUND(MONTHS_BETWEEN(SYSDATE,hiredate),0)/12
+FROM emp;
+
+SELECT ename,ROUND(MONTHS_BETWEEN(SYSDATE,hiredate),0),ROUND(MONTHS_BETWEEN(SYSDATE,hiredate),0)/12
+FROM emp;
+
+
+SELECT ename,ROUND(MONTHS_BETWEEN(SYSDATE,hiredate),0) "근속기간",TRUNC(ROUND(MONTHS_BETWEEN(SYSDATE,hiredate),0)/12)) "연차" FROM emp;
+
+
+- ```ADD_MONTHS(기준일,N)``` : 개월추가
+  - 기준일로부터 N개월 후의 날짜를 구해줌
+```
+-- 지금부터 6개월 후의 날짜 구하기
+SELECT ADD_MONTHS(SYSDATE,6) FROM DUAL;
+> 21/02/07
+
+-- 학원 들어온날부터 6개월 후
+SQL> SELECT ADD_MONTHS('20/06/15',6) FROM DUAL;
+> 20/12/15
+```
+
+- ```NEXT_DAY(날짜,'요일')``` : 요일에 해당되는 날짜를 출력
+  - 입력한 날짜 이후 돌아오는 '요일'에 해당하는 날짜를 출력
+
+```
+-- SYSDATE(20/08/07) 이후에 돌아오는 금요일은 몇년/몇월/몇일?
+SELECT NEXT_DAY(SYSDATE,'금') FROM DUAL;
+> 20/08/14
+```
+
+
+
+- ```LAST_DAY(YY/MM/DD)``` : 입력된 달의 마지막날을 출력
+
+-- 20/08월의 마지막 날짜 출력
+SELECT LAST_DAY(SYSDATE) FROM DUAL;
+> 20/08/31
+```
+
+# 변환 함수
+- TO_CHAR : 문자열로 변환
+- TO_NUMBER : 정수로 변환
+- TO_DATE : 날짜로 변환
+
+# 일반(일반) 함수
+- NVL : NULL값을 다른 값으로 변경
+- DECODE : 다중 IF문
+- CASE : 선택문
+
 # 정규식(Regular Expression) 함수로 다양한 조건 조회하기
 # 11g에서 추가된 정규식 함수
