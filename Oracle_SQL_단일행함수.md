@@ -370,20 +370,240 @@ SELECT NEXT_DAY(SYSDATE,'금') FROM DUAL;
 
 - ```LAST_DAY(YY/MM/DD)``` : 입력된 달의 마지막날을 출력
 
+```
 -- 20/08월의 마지막 날짜 출력
 SELECT LAST_DAY(SYSDATE) FROM DUAL;
 > 20/08/31
 ```
 
 # 변환 함수
-- TO_CHAR : 문자열로 변환
-- TO_NUMBER : 정수로 변환
+- ```TO_CHAR(원래 날짜,'원하는 패턴')``` : (1) 날짜를 문자열로 변환
+1. 년 : YYYY , YY , RRRR , RR , YEAR
+```
+SELECT SYSDATE, TO_CHAR(SYSDATE,'YYYY') "YYYY",TO_CHAR(SYSDATE,'RRRR') "RRRR",TO_CHAR(SYSDATE,'YY') "YY",TO_CHAR(SYSDATE,'RR') "RR",TO_CHAR(SYSDATE,'YEAR') "YEAR" FROM DUAL;
+
+SYSDATE  YYYY     RRRR     YY   RR   YEAR
+-------- -------- -------- ---- ---- -----------------
+20/08/07 2020     2020     20   20   TWENTY TWENTY
+```
+
+2. 월 : MM , MON , MONTH
+```
+SELECT SYSDATE,TO_CHAR(SYSDATE,'MM') "MM", TO_CHAR(SYSDATE,'MON') "MON", TO_CHAR(SYSDATE,'MONTH') "MONTH" FROM DUAL;
+
+SYSDATE  MM   MON              MONTH
+-------- ---- ---------------- ----------------
+20/08/07 08   8월              8월
+```
+
+3. 일 : DAY , DD , DDTH
+```
+SELECT SYSDATE,TO_CHAR(SYSDATE,'DAY') "DAY", TO_CHAR(SYSDATE,'DD') "DD", TO_CHAR(SYSDATE,'DDTH') "DDTH" FROM DUAL;
+
+SYSDATE  DAY                      DD   DDTH
+-------- ------------------------ ---- --------
+20/08/07 금요일                   07   07TH
+
+```
+
+4. 시간 : HH ,  HH24
+```
+SELECT SYSDATE,TO_CHAR(SYSDATE,'HH') "HH", TO_CHAR(SYSDATE,'HH24') "HH24" FROM DUAL;
+
+SYSDATE  HH   HH24
+-------- ---- ----
+20/08/07 03   15
+```
+
+
+5. 분 : MI
+```
+SELECT SYSDATE,TO_CHAR(SYSDATE,'MI') "MI" FROM DUAL;
+
+SYSDATE  MI
+-------- ----
+20/08/07 22
+```
+
+6. 초 : SS
+```
+-- 시스템의 현재시간 구하기
+SELECT SYSDATE,TO_CHAR(SYSDATE,'SS') "SS" FROM DUAL;
+
+SYSDATE  SS
+-------- ----
+20/08/07 57
+```
+
+```
+SELECT SYSDATE, TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL;
+SYSDATE  TO_CHAR(SYSDATE,'YYYY-MM-DDHH24:MI:SS'
+-------- --------------------------------------
+20/08/07 2020-08-07 15:25:12
+
+-- 입사년월일을 쓰고 입력한 입사년월일 시간을 출력해보기
+SELECT TO_CHAR(hiredate, 'YYYY-MM-DD HH24:MI:SS') FROM emp;
+```
+
+
+- TO_CHAR(정수,패턴형식) : 정수를 패턴있는 문자열로 변환
+
+|패턴|용도|예시|
+|---|-----|---|
+|9|9의 개수만큼 자릿수 채움|TO_CHAR(1234,'9,999,999')|
+|,|천단위 구분기호를 표시|TO_CHAR(1234,'9,999,999')|
+|$|달러|TO_CHAR(1234,'$9,999,999')|
+|L|원|TO_CHAR(1234,'$9,999,999')|
+
+```
+SELECT TO_CHAR(1234,'9,999,999') FROM DUAL;
+SELECT TO_CHAR(1234,'$9,999,999') FROM DUAL;
+SELECT ename, sal, TO_CHAR(sal,'$9,999,999') FROM emp;
+SELECT ename, sal, TO_CHAR(sal,'L9,999,999') FROM emp;
+```
+
+
+- ```TO_NUMBER('문자열','바꿀형식')``` : 정수로 변환
+  - 정수로 바꾸려면, 뒤에 ```'9,999'``` 작성하면 됨
+```
+SQL> SELECT TO_NUMBER('5,000','9,999') FROM DUAL;
+
+TO_NUMBER('5,000','9,999')
+--------------------------
+                      5000
+
+SQL> SELECT TO_NUMBER('300','9,999') FROM DUAL;
+
+TO_NUMBER('300','9,999')
+------------------------
+                     300
+```
+
+
+
+
 - TO_DATE : 날짜로 변환
 
 # 일반(일반) 함수
-- NVL : NULL값을 다른 값으로 변경
-- DECODE : 다중 IF문
-- CASE : 선택문
+- ```NVL(공백칼럼,대체어)``` : NULL값을 다른 값으로 변경
+```
+SELECT ename,sal, NVL(comm,0), sal+NVL(comm,0) FROM emp;
+```
+
+- ```DECODE(컬럼명,값1,출력값1,값2,출력값2...)``` : 다중 IF문
+  - 자바에서 switch문과 유사함
+```
+-- 부서번호마다 부서명 매겨주기
+SQL> SELECT ename, deptno, DECODE(deptno,10,'영업부',20,'개발부',30,'기획부') as dname FROM emp;
+
+ENAME                    DEPTNO DNAME
+-------------------- ---------- ------------------
+SMITH                        20 개발부
+ALLEN                        30 기획부
+```
+
+```
+-- 지니차트 상태값 변경하기
+SELECT title, DECODE(state,'유지','-','상승','▲','하강','▼') as "상태" FROM genie_music;
+```
+
+- ```CASE``` : 선택문
+  - 형식 : ```CASE WHEN 바꿀값 THEN 변경값 ..... END```
+```
+SELECT ename,CASE WHEN deptno=10 THEN '영업부' WHEN deptno=20 THEN '개발부' WHEN deptno=30 THEN '기획부' END "dname" FROM emp;
+
+ENAME                dname
+-------------------- ------------------
+SMITH                개발부
+ALLEN                기획부
+```
+
+
+```
+-- 지니차트 상태값 변경하기
+SELECT title, CASE WHEN state='유지' THEN '-' WHEN state='상승' THEN '▲' WHEN state='하강' THEN '▼' END "상태" FROM genie_music;
+```
+
+
+
 
 # 정규식(Regular Expression) 함수로 다양한 조건 조회하기
+- ```RANK() OVER(ORDER BY 컬럼명)```
+```
+-- 월급 순위 매기기(내림차순, 중복순위 건너뛰기)
+SQL> SELECT ename,sal,RANK() OVER(ORDER BY sal DESC) as rank FROM emp;
+
+ENAME                       SAL       RANK
+-------------------- ---------- ----------
+KING                       5000          1
+FORD                       3000          2
+SCOTT                      3000          2
+
+
+-- 공동 4위가 2명이라면, 다음 순위를 6번으로 매기기(올림차순)
+SELECT ename,sal,RANK() OVER(ORDER BY sal) as rank FROM emp;
+
+ENAME                       SAL       RANK
+-------------------- ---------- ----------
+SMITH                       800          1
+JAMES                       950          2
+ADAMS                      1100          3
+WARD                       1250          4
+MARTIN                     1250          4
+MILLER                     1300          6
+```
+
+- ```DENSE_RANK() OVER(ORDER BY 컬럼명)```
+```
+-- 공동 4위가 2명이라면, 다음 순위를 5번으로 매기기(올림차순)
+SELECT ename,sal,DENSE_RANK() OVER(ORDER BY sal) as rank FROM emp;
+
+SQL> SELECT ename,sal,DENSE_RANK() OVER(ORDER BY sal) as rank FROM emp;
+
+ENAME                       SAL       RANK
+-------------------- ---------- ----------
+SMITH                       800          1
+JAMES                       950          2
+ADAMS                      1100          3
+WARD                       1250          4
+MARTIN                     1250          4
+MILLER                     1300          5
+```
+
+```
+-- 몇 분기에 입사했는지 출력하기
+SELECT ename,SUBSTR(hiredate,4,2) "입사월",
+CASE WHEN SUBSTR(hiredate,4,2) BETWEEN '01' AND '03' THEN '1/4'
+WHEN SUBSTR(hiredate,4,2) BETWEEN '04' AND '06' THEN '2/4'
+WHEN SUBSTR(hiredate,4,2) BETWEEN '07' AND '09' THEN '3/4'
+WHEN SUBSTR(hiredate,4,2) BETWEEN '10' AND '12' THEN '4/4'
+END "분기" 
+FROM emp;
+```
+
+
+```
+-- sal 1~1000(Level 1), 1001~2000(Level 2), 2001~3000(Level 3), 3001~4000(Level 4), 4001~5000(Level 5)
+(1) CASE문으로 만들기
+SELECT sal, CASE WHEN sal>=1 AND sal<=1000 THEN 'LV.1'
+WHEN sal>=1001 AND sal<=2000 THEN 'LV.2'
+WHEN sal>=2001 AND sal<=3000 THEN 'LV.3'
+WHEN sal>=3001 AND sal<=4000 THEN 'LV.4'
+WHEN sal>=4001 AND sal<=5000 THEN 'LV.5'
+END "연봉레벨"
+FROM emp;
+
+(2) 
+SELECT sal, CASE WHEN sal BETWEEN 1 AND 1000 THEN 'LV.1'
+WHEN sal BETWEEN 1001 AND 2000 THEN 'LV.2'
+WHEN sal BETWEEN 2001 AND 3000 THEN 'LV.3'
+WHEN sal BETWEEN 3001 AND 4000 THEN 'LV.4'
+WHEN sal BETWEEN 4001 AND 5000 THEN 'LV.5'
+END "연봉레벨"
+FROM emp;
+
+
+```
+
+
 # 11g에서 추가된 정규식 함수
