@@ -3,14 +3,12 @@
 - 가로는 직접 연산 처리해야함(단일행함수)
 
 ```
--- emp 전체 통계
-SQL> SELECT MAX(sal) "최대급여", MIN(sal) "최소급여", COUNT(*) "사원수", SUM(sal) "급여 총합", AVG(sal) "급여평균" FROM emp;
+-- emp 전체 통계를 내시오
+SELECT MAX(sal) "최대급여", MIN(sal) "최소급여", COUNT(*) "사원수", 
+SUM(sal) "급여 총합", AVG(sal) "급여평균" FROM emp;
+```
 
-  최대급여   최소급여     사원수  급여 총합   급여평균
----------- ---------- ---------- ---------- ----------
-      5000        800         14      29025 2073.21429
-
-
+```
 -- 10,20,30 그룹별로 인원수, 급여합, 급여평균 출력하시오
 SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp GROUP BY deptno;
 SELECT COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=10;
@@ -19,27 +17,17 @@ SELECT COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=30;
 
 -- [ERROR!] 싱글function이 포함되어 있음
 SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=10;
-SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=10;
 SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=20;
 SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=30;
-
-
--- 입사년도별로  인원수, 급여합, 급여평균 출력하시오
-SELECT TO_CHAR(hiredate,'YYYY'),COUNT(*),SUM(sal),AVG(sal) FROM emp GROUP BY TO_CHAR(hiredate,'YYYY');
-
--- [ERROR!]
-SELECT COUNT(*),SUM(sal),AVG(sal) FROM emp GRUOP BY SUBSTR(hiredate,1,2);
-
-
--- 부서별로 급여의 합, 평균을 구한다 **조건: 전체 평균보다 많이 받는 부서만 출력**
-SELECT deptno,COUNT(*),SUM(sal),AVG(sal) FROM emp GROUP BY deptno HAVING AVG(sal)>(SELECT AVG(sal) FROM emp);
 ```
+
 
 #### ```COUNT``` : 갯수
 - 로그인, ID 중복 체크에 주로 쓰임
 - COUNT(*) : NULL값을 포함
 - COUNT(컬럼명) : NULL값을 제외
-- 그룹이던가 그룹함수로만 써야함 => 전체통계라서?....
+- 그룹함수끼리만 써야함(```SELECT COUNT(*),ename FROM emp;```처럼 작성하면 오류)
+
 
 ```
 SQL> SELECT COUNT(*), COUNT(mgr),COUNT(comm) FROM emp;
@@ -47,20 +35,48 @@ SQL> SELECT COUNT(*), COUNT(mgr),COUNT(comm) FROM emp;
   COUNT(*) COUNT(MGR) COUNT(COMM)
 ---------- ---------- -----------
         14         13           3
-
-SELECT COUNT(ename) FROM emp;
-
 ```
+
 
 #### ```MAX``` : 최대값
 - 자동 증가 번호
+- 주어진 데이터 중에서 가장 큰 값을 돌려줌
+- 날짜에도 사용 가능함
+- 최소, 최대값 구할때는 주로 인덱스 사용함
+
+#### ```MIN``` : 최소값
+
+#### ```SUM``` : 합계
 
 
+#### ```AVG``` : 평균값
 
-```MIN```
-```AVG```
-```SUM```
-```ROLLUP```
+#### ```ROLLUP``` : 소계합
 ```CUBE```
 ```RANK```
 ```DENSE_RANK```
+
+# GROUP BY절을 통한 세부적 그룹화
+- 형식 : ```GROUP BY 컬럼명```
+- 뒤에 적힌 컬럼을 기준으로 값을 먼저 모아두고 SELECT 절에 적혀 있는 그룹함수를 적용함
+- 그룹핑할 조건이 여러 개라면? : GRUOP BY절에 이어서 작성하면 됨
+- SELECT절에 사용된 그룹 함수 이외의 컬럼이나 표현식은 반드시 GRUOP BY절에 사용되어야 함
+
+
+```
+-- 입사년도별로  인원수, 급여합, 급여평균 출력하시오
+SELECT TO_CHAR(hiredate,'YYYY'),COUNT(*),SUM(sal),AVG(sal) FROM emp GROUP BY TO_CHAR(hiredate,'YYYY');
+
+-- [ERROR!]
+SELECT COUNT(*),SUM(sal),AVG(sal) FROM emp GRUOP BY SUBSTR(hiredate,1,2);
+```
+
+# HAVING절을 통한 그룹핑 조건 검색
+- WHERE절은 그룹함수의 비교 조건으로 쓸 수 없음
+- 위치 : GROUP BY 절의 앞 or 뒤
+
+```
+-- 부서별로 급여의 합, 평균을 구한다 **조건: 전체 평균보다 많이 받는 부서만 출력**
+SELECT deptno,COUNT(*),SUM(sal),AVG(sal) FROM emp GROUP BY deptno 
+HAVING AVG(sal)>(SELECT AVG(sal) FROM emp);
+```
