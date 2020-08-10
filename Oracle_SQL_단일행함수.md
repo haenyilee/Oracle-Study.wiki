@@ -607,3 +607,73 @@ FROM emp;
 
 
 # 11g에서 추가된 정규식 함수
+정규식 함수 : regexp_like
+
+
+||||
+|-|--|--|
+|^|^A|A%|
+|$|A$|%A|
+|.|임의의 문자|_A__|
+|*|여러문자, 0문자|[A-Z]* : 대문자 알파벳이 여러개 존재 OR 없을 수 있음|
+|+|1글자 이상||
+|[]|해당문자|[AB]  [A-Z]  [a-z]  [0-9] [가-힇]|
+|[^]|[^A]|A를 제외|
+
+```
+-- 소문자 알파벳을 포함된 라인을 가져오라
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[a-z]');
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[[:lower:]] ');
+
+
+-- 소문자 알파벳으로 시작하고 공백을 포함하는 라인을 찾아라
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[a-z] ');
+
+
+-- 대문자가 포함된 라인을 찾아와라
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[[:upper]] ');
+
+-- 한글이 포함된 라인을 가져오라
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[가-힇]');
+
+
+-- 영어가 포함된 라인을 가져오라
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[A-Za-z]');
+
+-- 소문자 알파벳으로 시작하고 + 공백 2칸 + 숫자로 끝나는 라인을 찾아라
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[a-z]  [0-9]');
+
+
+-- 공백이 있는 라인을 찾아라
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[[:space:]]');
+
+-- 대문자가 연속적으로 N글자 이상 오는 라인을 찾아라
+SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[A-Z]{N}');
+SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[A-Z]{3}');
+SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[A-Z]{4}');
+
+
+-- 알파벳으로 끝나는 모든 라인을 출력하라
+SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[A-Za-z]$');
+
+
+-- MA 또는 MO로 시작되는 이름을 가진 사원을 찾아라
+SELECT * FROM emp WHERE REGEXP_LIKE(ename,'^M(A|O)');
+
+
+-- *를 포함하는 모든 라인을 찾아라(?나 *는 앞에 구분 기호가 필요함)
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'\*');
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'\?');
+
+
+-- [ - ]로 시작하지 않는 모든 데이터를 출력
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'^[^a-z]');
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'^[^A-Z]');
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'^[^0-9]');
+SQL> SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'^[^가-힇]');
+
+-- ????
+SELECT * FROM regTable WHERE REGEXP_LIKE(tag,'[^a-z]');
+
+```
+
