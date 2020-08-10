@@ -21,7 +21,7 @@ SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=20;
 SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=30;
 ```
 
-
+# GROUP함수의 종류
 #### ```COUNT``` : 갯수
 - 로그인, ID 중복 체크에 주로 쓰임
 - COUNT(*) : NULL값을 포함
