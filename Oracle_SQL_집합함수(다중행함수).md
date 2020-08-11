@@ -99,11 +99,16 @@ SELECT STDDEV(sal), VARIANCE(sal) FROM emp;
 #### ```ROLLUP``` : 소계합
 - 가로줄(행,ROW단위,tuple)별로 계산해서 통계내주는 함수
 
-
-
 ```
 -- ROLLUP으로 부서별로 급여 통계내기
 SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY ROLLUP(deptno, job);
+```
+
+```
+-- 포지션 별로 모아서 보너스의 합계를 구하여라
+SELECT position, sum(bonus)
+FROM professor
+GROUP BY position;
 ```
 
 
