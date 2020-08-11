@@ -1,7 +1,31 @@
 ## 목차
+[단일행함수](단일행함수)
+
+[문자 함수](문자-함수)
+LENGTH, 
+SUBSTR, 
+RPAD, 
+INSTR
+
+[숫자함수](숫자함수)
+ROUND, 
+CEIL
+
+[날짜함수](날짜함수)
+SYSDATE, 
+MONTH_BETWEEN
+
+[변환함수](변환함수)
+TO_CHAR
+
+[일반함수](일반함수)
+
+
+[기타함수](기타함수)
+NVL
+
 []()
-[]()
-[]()
+[정규식(Regular Expression) 함수](정규식(Regular Expression)-함수)
 
 ## 단일행함수 VS 복수행함수
 - 단일행함수 : 한줄씩(ROW) 바꿔나가는 함수
@@ -252,7 +276,7 @@ ALLEN                LLEN
 ADAMS                DAMS
 ```
 
-# 숫자 관련 함수들
+# 숫자함수
 - ```ROUND(실수,자리수)``` : 반올림함수
   - ROUND(실수,n)이면 소수점 이하 (n+1)번째 숫자를 보고 올림할지, 내림할지 결정해주기
     - (예) ```ROUND(23.3354, 2)``` : 소수점 이하 두자리 자르기 , 소수점 3자리에서 반올림
@@ -318,7 +342,7 @@ SELECT MOD(10,3) FROM DUAL;
 SELECT empno,ename FROM emp WHERE MOD(empno,2)=0 ORDER BY empno;
 ```
 
-# 날짜 관련 함수들
+# 날짜함수
 - ```SYSDATE``` : 시스템의 날짜, 시간
   - 숫자로 출력되기 때문에 어제, 오늘, 내일날짜 출력이 가능함
 ```
@@ -381,7 +405,7 @@ SELECT LAST_DAY(SYSDATE) FROM DUAL;
 > 20/08/31
 ```
 
-# 변환 함수
+# 변환함수
 - ```TO_CHAR(원래 날짜,'원하는 패턴')``` : (1) 날짜를 문자열로 변환
 1. 년 : YYYY , YY , RRRR , RR , YEAR
 ```
@@ -489,7 +513,7 @@ TO_NUMBER('300','9,999')
 
 - TO_DATE : 날짜로 변환
 
-# 일반(일반) 함수
+# 일반함수
 - ```NVL(공백칼럼,대체어)``` : NULL값을 다른 값으로 변경
 ```
 SELECT ename,sal, NVL(comm,0), sal+NVL(comm,0) FROM emp;
@@ -532,7 +556,7 @@ SELECT title, CASE WHEN state='유지' THEN '-' WHEN state='상승' THEN '▲' W
 
 
 
-# 정규식(Regular Expression) 함수로 다양한 조건 조회하기
+# 정규식(Regular Expression) 함수
 - ```RANK() OVER(ORDER BY 컬럼명)```
 ```
 -- 월급 순위 매기기(내림차순, 중복순위 건너뛰기)
