@@ -3,6 +3,7 @@
 
 
 2. [GROUP 함수의 종류](GROUP함수의-종류)
+
 COUNT, 
 MAX, 
 ROLLUP, 
@@ -50,10 +51,27 @@ select COUNT(*) FROM emp WHERE ename='king';
 ```
 
 #### ```MAX``` : 최대값
-- 자동 증가 번호
 - 주어진 데이터 중에서 가장 큰 값을 돌려줌
 - 날짜에도 사용 가능함
 - 최소, 최대값 구할때는 주로 인덱스 사용함
+
+- 자동 증가 번호
+```
+-- 신규사원에게 중복되지 않을 사번을 부여하라
+SELECT MAX(empno)+1 FROM emp;
+INSERT INTO emp(ename,empno) VALUES(MAX(empno)+1,'HongGD');
+INSERT INTO emp(ename,empno) VALUES(MAX(empno)+1,'HongGD');
+```
+
+
+
+```
+javaDev폴더에 있는 emp 메모장 테이블 만드는 법
+SQL> @c:\javaDev\emp
+끝
+```
+
+
 
 #### ```MIN``` : 최소값
 
