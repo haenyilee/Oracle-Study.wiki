@@ -21,7 +21,7 @@ SQL> SELECT deptno,sal,COUNT(*) FROM emp GROUP BY deptno,sal ORDER BY deptno,sal
 13 rows selected.
 ```
 
-### ```ROLLUP``` : 모은 뒤 모은 것끼리 합계구함
+### ```ROLLUP``` : 모은 뒤 모은 것끼리 합계를 구하고, 그 합계들의 합계를 구함
 
 ```
 SQL> SELECT deptno,sal,COUNT(*) FROM emp GROUP BY ROLLUP(deptno,sal) ORDER BY deptno,sal;
