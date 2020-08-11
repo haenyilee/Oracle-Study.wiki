@@ -110,3 +110,40 @@ SQL> SELECT deptno,sal FROM emp GROUP BY ROLLUP(sal,deptno) ORDER BY deptno,sal;
 
 27 rows selected.
 ```
+
+
+```
+SQL> SELECT sal,deptno,COUNT(*) FROM emp GROUP BY ROLLUP(sal,deptno) ORDER BY sal,deptno;
+
+       SAL     DEPTNO   COUNT(*)
+---------- ---------- ----------
+       800         20          1
+       800                     1
+       950         30          1
+       950                     1
+      1100         20          1
+      1100                     1
+      1250         30          2
+      1250                     2
+      1300         10          1
+      1300                     1
+      1500         30          1
+      1500                     1
+      1600         30          1
+      1600                     1
+      2450         10          1
+      2450                     1
+      2850         30          1
+      2850                     1
+      2975         20          1
+      2975                     1
+      3000         20          2
+      3000                     2
+      5000         10          1
+      5000                     1
+                   10          1
+                               1
+                              15
+
+27 rows selected.
+```
