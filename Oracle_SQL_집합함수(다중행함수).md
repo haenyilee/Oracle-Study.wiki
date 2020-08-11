@@ -1,6 +1,14 @@
 ## 목차
 1. [집합합수](집합합수)
+
+
 2. [GROUP 함수의 종류](GROUP함수의-종류)
+COUNT, 
+MAX, 
+ROLLUP, 
+CUBE, 
+REGEXP_LIKE
+
 3. [GROUP BY절을 통한 세부적 그룹화](GROUP-BY절을-통한-세부적-그룹화)
 4. [HAVING절을 통한 그룹핑 조건 검색](HAVING절을-통한-그룹핑-조건-검색)
 5. [반드시 알아야 하는 다양한 분석 함수들]()
@@ -9,6 +17,8 @@
 # 집합함수
 - 세로 COLUMN으로만 계산함(다중행함수)
 - 가로는 직접 연산 처리해야함(단일행함수)
+- 컬럼이나 단일행 함수를 같이 사용하면 안된다.
+- GROUP BY를 사용하면 가능하다.
 
 ```
 -- emp 전체 통계를 내시오
@@ -16,20 +26,10 @@ SELECT MAX(sal) "최대급여", MIN(sal) "최소급여", COUNT(*) "사원수",
 SUM(sal) "급여 총합", AVG(sal) "급여평균" FROM emp;
 ```
 
-```
--- 10,20,30 그룹별로 인원수, 급여합, 급여평균 출력하시오
-SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp GROUP BY deptno;
-SELECT COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=10;
-SELECT COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=20;
-SELECT COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=30;
 
--- [ERROR!] 싱글function이 포함되어 있음
-SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=10;
-SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=20;
-SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=30;
-```
 
 # GROUP함수의 종류
+
 #### ```COUNT``` : 갯수
 - 로그인, ID 중복 체크에 주로 쓰임
 - COUNT(*) : NULL값을 포함
@@ -45,6 +45,9 @@ SQL> SELECT COUNT(*), COUNT(mgr),COUNT(comm) FROM emp;
         14         13           3
 ```
 
+```
+select COUNT(*) FROM emp WHERE ename='king';
+```
 
 #### ```MAX``` : 최대값
 - 자동 증가 번호
@@ -54,21 +57,51 @@ SQL> SELECT COUNT(*), COUNT(mgr),COUNT(comm) FROM emp;
 
 #### ```MIN``` : 최소값
 
+#### ```ROLLUP``` : 소계합
+- 가로줄(행,ROW단위)별로 계산
+
+#### ```CUBE```
+- 가로계산(행,ROW단위) 후 세로계산(열,COLUMN단위)을 통해 전체통계를 내줌
+
 #### ```SUM``` : 합계
 
 
 #### ```AVG``` : 평균값
 
-#### ```ROLLUP``` : 소계합
-```CUBE```
+
 ```RANK```
 ```DENSE_RANK```
+```REGEXP_LIKE```
 
 # GROUP BY절을 통한 세부적 그룹화
 - 형식 : ```GROUP BY 컬럼명```
 - 뒤에 적힌 컬럼을 기준으로 값을 먼저 모아두고 SELECT 절에 적혀 있는 그룹함수를 적용함
+```
+-- 10,20,30 그룹별로 인원수, 급여합, 급여평균 출력하시오
+SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp GROUP BY deptno;
+SELECT COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=10;
+SELECT COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=20;
+SELECT COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=30;
+
+-- [ERROR!] 싱글function이 포함되어 있음
+SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=10;
+SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=20;
+SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp WHERE deptno=30;
+```
+
 - 그룹핑할 조건이 여러 개라면? : GRUOP BY절에 이어서 작성하면 됨
+```
+SELECT deptno, job, COUNT(*) FROM emp 
+GROUP BY (deptno,job)
+ORDER BY deptno;
+```
+
 - SELECT절에 사용된 그룹 함수 이외의 컬럼이나 표현식은 반드시 GRUOP BY절에 사용되어야 함
+
+```
+-- ??????????????
+SELECT job,mgr, COUNT(*), MAX(sal), MIN(sal) FROM emp GROUP BY (job,mgr) ORDER BY job;
+```
 
 
 ```
@@ -78,6 +111,7 @@ SELECT TO_CHAR(hiredate,'YYYY'),COUNT(*),SUM(sal),AVG(sal) FROM emp GROUP BY TO_
 -- [ERROR!]
 SELECT COUNT(*),SUM(sal),AVG(sal) FROM emp GRUOP BY SUBSTR(hiredate,1,2);
 ```
+
 
 # HAVING절을 통한 그룹핑 조건 검색
 - WHERE절은 그룹함수의 비교 조건으로 쓸 수 없음
