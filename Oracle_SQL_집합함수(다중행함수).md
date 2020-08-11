@@ -50,7 +50,13 @@ SQL> SELECT COUNT(*), COUNT(mgr),COUNT(comm) FROM emp;
 select COUNT(*) FROM emp WHERE ename='king';
 ```
 
-#### ```MAX``` : 최대값
+```
+-- genie_music의 페이지 나누기
+SELECT COUNT(*) FROM genie_music;
+SELECT CEIL(COUNT(*)/10.0) FROM genie_music;
+```
+
+#### ```MAX``` : 최대값 , ```MIN``` : 최소값
 - 주어진 데이터 중에서 가장 큰 값을 돌려줌
 - 날짜에도 사용 가능함
 - 최소, 최대값 구할때는 주로 인덱스 사용함
@@ -71,14 +77,18 @@ javaDev폴더에 있는 emp 메모장 테이블 만드는 법
 SQL> @c:\javaDev\emp
 끝
 ```
+```
+-- 신규사원 등록하기(사번:중복x,입사일:금일,이름:Hong)
+INSERT INTO emp(empno,ename,hiredate,deptno) VALUES((SELECT MAX(empno)+1 FROM emp),'Hong',SYSDATE,10);
+```
 
 
 
-#### ```MIN``` : 최소값
+SELECT TO_CHAR(hiredate,'yyyy-mm-dd hh24:mi:ss') FROM emp;
 
-#### ```SUM``` : 합계
 
-#### ```AVG``` : 평균값
+#### ```SUM``` : 합계 , ```AVG``` : 평균값
+
 
 ```
 -- 급여의 평균과 총합계를 구하여라
@@ -124,8 +134,60 @@ SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY CUBE(deptno, job)
 ```
 
 
-```RANK```
-```DENSE_RANK```
+#### ```RANK OVER(ORDER BY 컬럼명 ASC|DESC)``` 
+- 랭킹 매겨주는 함수(중복카운팅O, 3위-3위-5위)
+- ```,```으로 연결
+
+```
+SELECT ename,sal, RANK() OVER(ORDER BY sal DESC) "rank" FROM emp;
+```
+
+#### ```DENSE_RANK OVER(ORDER BY 컬럼명 ASC|DESC)```
+- 랭킹 매겨주는 함수dd
+- 중복 카운팅X(3위-3위-4위)
+- ```,```으로 연결
+
+```
+SELECT ename,sal, DENSE_RANK() OVER(ORDER BY sal DESC) "rank" FROM emp;
+```
+
+
+```
+-- 급여가 많은 TOP5를 출력하라
+SQL> SELECT rownum,ename,sal FROM emp WHERE rownum<=5 ORDER BY sal DESC;
+
+    ROWNUM ENAME                       SAL
+---------- -------------------- ----------
+         4 JONES                      2975
+         2 ALLEN                      1600
+         5 MARTIN                     1250
+         3 WARD                       1250
+         1 SMITH                       800
+```
+
+```
+-- 급여가 많은 TOP5를 출력하라
+SQL> SELECT rownum,ename,sal FROM (SELECT ename,sal FROM emp ORDER BY sal DESC) WHERE rownum<=5;
+
+    ROWNUM ENAME                       SAL
+---------- -------------------- ----------
+         1 KING                       5000
+         2 SCOTT                      3000
+         3 FORD                       3000
+         4 JONES                      2975
+         5 BLAKE                      2850
+```
+
+
+
+
+
+
+
+
+
+
+
 ```REGEXP_LIKE```
 
 # GROUP BY절을 통한 세부적 그룹화
