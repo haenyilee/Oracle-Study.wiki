@@ -105,24 +105,23 @@ SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY ROLLUP(deptno, jo
 ```
 
 ```
--- 포지션 별로 모아서 보너스의 합계를 구하여라
-SELECT position, sum(bonus)
-FROM professor
-GROUP BY position;
+-- 교수 직책별 보너스의 합계를 구하여라
+SELECT
+position, subject, SUM(bonus)
+FROM
+PROFESSOR
+GROUP BY ROLLUP(position,  subject)
 ```
 
-
 ```
-(참조)
--- 방금 추가한 행을 삭제해라
-ROLLBACK;
-
--- 방금 추가한 행을 저장해라
-COMMIT;
-
--- hiredate 시간까지 구해라
-SELECT TO_CHAR(hiredate,'yyyy-mm-dd hh24:mi:ss') FROM emp;
+-- 과목별 보너스의 합계를 구하여라
+SELECT
+subject, position, SUM(bonus)
+FROM
+PROFESSOR
+GROUP BY ROLLUP(subject, position)
 ```
+
 
 
 #### ```CUBE```
@@ -191,9 +190,20 @@ SQL> SELECT rownum,ename,sal FROM (SELECT ename,sal FROM emp ORDER BY sal DESC) 
 
 ```REGEXP_LIKE```
 
+
+
 # GROUP BY절을 통한 세부적 그룹화
 - 형식 : ```GROUP BY 컬럼명```
 - 뒤에 적힌 컬럼을 기준으로 값을 먼저 모아두고 SELECT 절에 적혀 있는 그룹함수를 적용함
+
+```
+-- 포지션 별로 모아서 보너스의 합계를 구하여라
+SELECT position, sum(bonus)
+FROM professor
+GROUP BY position;
+```
+
+
 ```
 -- 10,20,30 그룹별로 인원수, 급여합, 급여평균 출력하시오
 SELECT deptno, COUNT(*), SUM(sal), AVG(sal) FROM emp GROUP BY deptno;
