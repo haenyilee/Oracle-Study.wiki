@@ -1,9 +1,6 @@
 ## 목차
 1. [집합합수](#집합합수)
-
-
 2. [GROUP 함수의 종류](#GROUP함수의-종류)
-
 COUNT, 
 MAX, 
 ROLLUP, 
@@ -22,7 +19,7 @@ REGEXP_LIKE
 - GROUP BY를 사용하면 가능하다.
 
 ```
--- emp 전체 통계를 내시오
+-- emp 전체 통계(최대급여,최소급여,사원수)를 구하시오
 SELECT MAX(sal) "최대급여", MIN(sal) "최소급여", COUNT(*) "사원수", 
 SUM(sal) "급여 총합", AVG(sal) "급여평균" FROM emp;
 ```
@@ -47,21 +44,23 @@ SQL> SELECT COUNT(*), COUNT(mgr),COUNT(comm) FROM emp;
 ```
 
 ```
+-- 이름이 king인 row 수를 구하여라?
 select COUNT(*) FROM emp WHERE ename='king';
 ```
 
 ```
--- genie_music의 페이지 나누기
+-- genie_music의 페이지 나누는 쿼리문장을 작성하시오
 SELECT COUNT(*) FROM genie_music;
 SELECT CEIL(COUNT(*)/10.0) FROM genie_music;
 ```
 
 #### ```MAX``` : 최대값 , ```MIN``` : 최소값
-- 주어진 데이터 중에서 가장 큰 값을 돌려줌
+- 주어진 데이터 중에서 가장 큰 값, 가장 작은값을 돌려줌
 - 날짜에도 사용 가능함
 - 최소, 최대값 구할때는 주로 인덱스 사용함
 
-- 자동 증가 번호
+- 자동 증가, 자동 감소 번호 매길때 주로 사용함
+
 ```
 -- 신규사원에게 중복되지 않을 사번을 부여하라
 SELECT MAX(empno)+1 FROM emp;
@@ -72,19 +71,13 @@ INSERT INTO emp(empno,ename) VALUES((SELECT MAX(empno)+1 FROM emp),'HongGD4');
 INSERT INTO emp(empno,ename) VALUES((SELECT MAX(empno)+1 FROM emp),'HongGD5');
 ```
 
-```
-javaDev폴더에 있는 emp 메모장 테이블 만드는 법
-SQL> @c:\javaDev\emp
-끝
-```
+
 ```
 -- 신규사원 등록하기(사번:중복x,입사일:금일,이름:Hong)
 INSERT INTO emp(empno,ename,hiredate,deptno) VALUES((SELECT MAX(empno)+1 FROM emp),'Hong',SYSDATE,10);
 ```
 
 
-
-SELECT TO_CHAR(hiredate,'yyyy-mm-dd hh24:mi:ss') FROM emp;
 
 
 #### ```SUM``` : 합계 , ```AVG``` : 평균값
@@ -98,39 +91,42 @@ SQL> SELECT AVG(sal),SUM(sal) FROM emp;
 #### ```STDDEV``` : 표준편차, ```VARIANCE``` : 분산
 
 ```
+-- 급여의 표준편차와 분산을 구하시오.
 SELECT STDDEV(sal), VARIANCE(sal) FROM emp;
 ```
 
 
 #### ```ROLLUP``` : 소계합
-- 가로줄(행,ROW단위)별로 계산해서 통계내주는 함수
+- 가로줄(행,ROW단위,tuple)별로 계산해서 통계내주는 함수
+
+
 
 ```
--- 부서별, 직무별로 그룹핑해서 급여평균(소수점 3번째 자리에서 반올림)구하기
-SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY deptno, job;
-
--- ROLLUP으로 부서별로 통계내기
+-- ROLLUP으로 부서별로 급여 통계내기
 SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY ROLLUP(deptno, job);
 ```
 
 
 ```
 (참조)
-
 -- 방금 추가한 행을 삭제해라
 ROLLBACK;
 
 -- 방금 추가한 행을 저장해라
 COMMIT;
+
+-- hiredate 시간까지 구해라
+SELECT TO_CHAR(hiredate,'yyyy-mm-dd hh24:mi:ss') FROM emp;
 ```
 
 
 #### ```CUBE```
-- 가로계산(행,ROW단위) 후 세로계산(열,COLUMN단위)을 통해 전체통계를 내줌
+- 가로계산(행,ROW단위,tuple) 후 세로계산(열,COLUMN단위,attribute)을 통해 전체통계를 내줌
 
 ```
--- CUBE으로 부서별,직무별, 전체 통계내기
+-- 직업별로 총갯수와 평균도 구하고, 부서별로 총갯수와 급여평균도 구하여라
 SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY CUBE(deptno, job);
+
 ```
 
 
@@ -216,8 +212,13 @@ ORDER BY deptno;
 - SELECT절에 사용된 그룹 함수 이외의 컬럼이나 표현식은 반드시 GRUOP BY절에 사용되어야 함
 
 ```
--- ??????????????
+-- job별로 모은 뒤에 mgr별로 모아서 그들끼리의 급여 최대,최소값을 구하여라
 SELECT job,mgr, COUNT(*), MAX(sal), MIN(sal) FROM emp GROUP BY (job,mgr) ORDER BY job;
+```
+
+```
+-- 부서별, 직무별로 급여평균(소수점 3번째 자리에서 반올림)구하기
+SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY deptno, job;
 ```
 
 
