@@ -59,11 +59,12 @@ select COUNT(*) FROM emp WHERE ename='king';
 ```
 -- 신규사원에게 중복되지 않을 사번을 부여하라
 SELECT MAX(empno)+1 FROM emp;
-INSERT INTO emp(ename,empno) VALUES(MAX(empno)+1,'HongGD');
-INSERT INTO emp(ename,empno) VALUES(MAX(empno)+1,'HongGD');
+INSERT INTO emp(empno,ename) VALUES((SELECT MAX(empno)+1 FROM emp),'HongGD1');
+INSERT INTO emp(empno,ename) VALUES((SELECT MAX(empno)+1 FROM emp),'HongGD2');
+INSERT INTO emp(empno,ename) VALUES((SELECT MAX(empno)+1 FROM emp),'HongGD3');
+INSERT INTO emp(empno,ename) VALUES((SELECT MAX(empno)+1 FROM emp),'HongGD4');
+INSERT INTO emp(empno,ename) VALUES((SELECT MAX(empno)+1 FROM emp),'HongGD5');
 ```
-
-
 
 ```
 javaDev폴더에 있는 emp 메모장 테이블 만드는 법
@@ -75,16 +76,52 @@ SQL> @c:\javaDev\emp
 
 #### ```MIN``` : 최소값
 
+#### ```SUM``` : 합계
+
+#### ```AVG``` : 평균값
+
+```
+-- 급여의 평균과 총합계를 구하여라
+SQL> SELECT AVG(sal),SUM(sal) FROM emp;
+```
+
+#### ```STDDEV``` : 표준편차, ```VARIANCE``` : 분산
+
+```
+SELECT STDDEV(sal), VARIANCE(sal) FROM emp;
+```
+
+
 #### ```ROLLUP``` : 소계합
-- 가로줄(행,ROW단위)별로 계산
+- 가로줄(행,ROW단위)별로 계산해서 통계내주는 함수
+
+```
+-- 부서별, 직무별로 그룹핑해서 급여평균(소수점 3번째 자리에서 반올림)구하기
+SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY deptno, job;
+
+-- ROLLUP으로 부서별로 통계내기
+SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY ROLLUP(deptno, job);
+```
+
+
+```
+(참조)
+
+-- 방금 추가한 행을 삭제해라
+ROLLBACK;
+
+-- 방금 추가한 행을 저장해라
+COMMIT;
+```
+
 
 #### ```CUBE```
 - 가로계산(행,ROW단위) 후 세로계산(열,COLUMN단위)을 통해 전체통계를 내줌
 
-#### ```SUM``` : 합계
-
-
-#### ```AVG``` : 평균값
+```
+-- CUBE으로 부서별,직무별, 전체 통계내기
+SELECT deptno,job,COUNT(*),ROUND(AVG(sal),2) FROM emp GROUP BY CUBE(deptno, job);
+```
 
 
 ```RANK```
