@@ -526,6 +526,12 @@ TO_NUMBER('300','9,999')
 
 # 일반함수
 - ```NVL(공백칼럼,대체어)``` : NULL값을 다른 값으로 변경
+- 대체어로 공백( ```''``` ) 주면 null값으로 인식해 오류발생
+- 공백으로 대체하려면 꼭 ```' '```으로 작성해야함
+```
+SELECT zipcode,sido,gugun,dong,NVL(bunji,' ') FROM zipcode;
+```
+
 ```
 SELECT ename,sal, NVL(comm,0), sal+NVL(comm,0) FROM emp;
 ```
