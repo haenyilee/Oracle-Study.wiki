@@ -248,7 +248,25 @@ SELECT COUNT(*),SUM(sal),AVG(sal) FROM emp GRUOP BY SUBSTR(hiredate,1,2);
 
 
 # HAVING절을 통한 그룹핑 조건 검색
-- WHERE절은 그룹함수의 비교 조건으로 쓸 수 없음
+
+- WHERE절은 그룹함수의 비교 조건으로 쓸 수 없음? ==> 쓸 수 있나봐
+```
+경우에 따라서는 HAVING 절을 사용하여 그룹 전체에 조건을 적용하기 전에 
+WHERE 절을 사용하여 그룹에서 개별 행을 제외해야 할 수도 있습니다.
+HAVING 절은 WHERE 절과 비슷하지만 그룹 전체 즉, 
+그룹을 나타내는 결과 집합의 행에만 적용된다는 점에서 차이가 있습니다. 
+반면, WHERE 절은 개별 행에 적용됩니다. 
+
+쿼리에는 WHERE 절과 HAVING 절이 모두 포함될 수 있습니다. 이 경우 다음을 수행합니다.
+  - 다이어그램 창에서 테이블이나 테이블 반환 개체의 개별 행에 WHERE 절이 먼저 적용됩니다. 
+    WHERE 절의 조건에 맞는 행만 그룹화됩니다.
+
+  - 그런 다음 결과 집합의 행에 HAVING 절이 적용됩니다. 
+  - HAVING 조건에 맞는 그룹만 쿼리 출력에 표시됩니다. 
+  - 집계 함수나 GROUP BY 절에도 나타나는 열에만 HAVING 절을 적용할 수 있습니다.
+```
+
+
 - 위치 : GROUP BY 절의 앞 or 뒤
 
 ```
@@ -256,3 +274,7 @@ SELECT COUNT(*),SUM(sal),AVG(sal) FROM emp GRUOP BY SUBSTR(hiredate,1,2);
 SELECT deptno,COUNT(*),SUM(sal),AVG(sal) FROM emp GROUP BY deptno 
 HAVING AVG(sal)>(SELECT AVG(sal) FROM emp);
 ```
+
+--3 부서번호,부서번호별 최대 월급을 출력하되, 20번은 제외하고 출력하시오
+SELECT deptno, MAX(sal) FROM emp WHERE deptno!=20 GROUP BY deptno ORDER BY deptno;
+SELECT deptno, MAX(sal) FROM emp GROUP BY deptno HAVING deptno!=20 ORDER BY deptno;
