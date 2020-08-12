@@ -249,7 +249,13 @@ SELECT COUNT(*),SUM(sal),AVG(sal) FROM emp GRUOP BY SUBSTR(hiredate,1,2);
 
 # HAVING절을 통한 그룹핑 조건 검색
 
-- WHERE절은 그룹함수의 비교 조건으로 쓸 수 없음? ==> 쓸 수 있나봐
+- WHERE절은 그룹함수의 비교 조건으로 쓸 수 없음
+  - WHERE문장 뒤에는 집합함수(그룹함수)가 아닌 단일행조건만 올 수 있음
+```
+WHERE SUM(sal)=4000 // 사용불가(집합함수)
+WHERE job!='SALESMAN' // 사용가능(단일행)
+```
+
 ```
 경우에 따라서는 HAVING 절을 사용하여 그룹 전체에 조건을 적용하기 전에 
 WHERE 절을 사용하여 그룹에서 개별 행을 제외해야 할 수도 있습니다.
