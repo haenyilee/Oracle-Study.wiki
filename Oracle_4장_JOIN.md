@@ -1,9 +1,9 @@
-## 목차 : 4장 JOIN을 배웁니다
-Cartesian Product(카티션 곱)
-EQUI Join(등가 조인)
-Non-Equi Join(비등가 조인)
-OUTER Join(아우터 조인)
-SELF Join
+## 목차
+1. [Cartesian Product(카티션 곱)](# Cartesian-Product(카티션-곱))
+2. [EQUI Join(등가 조인)]
+3. Non-Equi Join(비등가 조인)
+4. OUTER Join(아우터 조인)
+5. SELF Join
 
 
 
