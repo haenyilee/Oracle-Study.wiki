@@ -35,6 +35,8 @@ SQL> DESC dept
   - 숫자는 작은따옴표(' ')를 사용하지 않음
 
 
+# 오라클 특징
+
 - ajax(비동기화 자바스크립트 and XML) : 가상메모리에 들어가있어서 파싱불가능(해킹뿐)
 
 - Oracle은 Database의 중개자 : RDMS
