@@ -13,7 +13,7 @@
 - 하나의 SQL 명령문에 의해 여러개의 테이블에서 사용자가 요청한 데이터를 가지고 와 조회할 수 있는 기능
 
 # JOIN의 종류
-### Cartesian Product(카티션 곱)
+## Cartesian Product(카티션 곱)
 
 ```
 -- 궁금한점? where조건을 걸고 안걸고의 차이가 궁금함.. 무슨 원리로 where이 없으면 이름당 4개씩 출력되는지... ==> 카디션곱
@@ -22,7 +22,7 @@ SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept 
 ```
 
 
-### INNER JOIN 
+## INNER JOIN 
 - 교집합
 - 다른 테이블에서 데이터를 가져와서 연결
 - NULL값일때 처리가 불가능
@@ -94,7 +94,7 @@ SELECT 컬럼명....
 FROM emp e, dept d;
 ```
 
-- ```오라클 조인``` : 컬럼명이 다를 수도 있다 , 오라클에서만 사용하는 쿼리문장
+#### ```오라클 조인``` : 컬럼명이 다를 수도 있다 , 오라클에서만 사용하는 쿼리문장
 
 ```
 SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d WHERE e.deptno=d.deptno ORDER BY ename;
@@ -136,7 +136,7 @@ AND ename='SCOTT';
 
 
 
-- ```ANSI 조인```  : 컬럼명이 다를 수도 있다 , 전체 데이터베이스에서 사용하는 쿼리
+#### ```ANSI 조인```  : 컬럼명이 다를 수도 있다 , 전체 데이터베이스에서 사용하는 쿼리
   - JOIN 2번 걸기 : 오라클조인 형식처럼 ```AND```사용 불가 , JOIN~ON을 여러번 사용해줘야함
 
 
@@ -169,7 +169,7 @@ WHERE emp.ename='SCOTT';
 
 
 
-- ```NATURAL 조인``` : 반드시 같은 컬럼명이 존재해야함
+#### ```NATURAL 조인``` : 반드시 같은 컬럼명이 존재해야함
   - 별칭을 안줘도 됨
 ```
 SELECT empno,ename,job,mgr,hiredate,sal,comm,deptno,dname,loc FROM emp NATURAL JOIN dept;
@@ -178,7 +178,7 @@ SELECT empno,ename,job,mgr,hiredate,sal,comm,deptno,dname,loc FROM emp NATURAL J
 
 
 
-- ```JOIN-USING``` : 반드시 같은 컬럼명이 존재해야함
+#### ```JOIN-USING``` : 반드시 같은 컬럼명이 존재해야함
 
 ```
 SELECT empno,ename,job,mgr,hiredate,sal,comm,deptno,dname,loc 
@@ -187,7 +187,7 @@ FROM emp JOIN dept USING(deptno);
 
 
 
-### INNER JOIN | (2) ```NON_EQUI_JOIN```
+### ```NON_EQUI_JOIN```
 - EQUI_JOIN과의 차이점
   - EQUI_JOIN은 ```=``` (등위연산자)
   - NATURAL-JOIN과 JOIN~USING은 사용하지 못한다(컬럼명이 무조건 같아야하니까...?)
@@ -205,13 +205,13 @@ WHERE sal BETWEEN losal AND hisal;
 
 
 
-### OUTER JOIN
+## OUTER JOIN
 - UNION과 유사, 합집합
 - 다른 테이블에서 데이터를 가져와서 연결
 - INNER JOIN +@
 - NULL값일때도 처리할 수 있음
 
-### SELF JOIN
+## SELF JOIN
 - 같은 테이블에서 데이터 연결
 
 ```
