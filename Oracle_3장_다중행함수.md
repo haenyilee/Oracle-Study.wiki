@@ -59,6 +59,7 @@ SELECT CEIL(COUNT(*)/10.0) FROM genie_music;
 - 주어진 데이터 중에서 가장 큰 값, 가장 작은값을 돌려줌
 - 날짜에도 사용 가능함
 - 최소, 최대값 구할때는 주로 인덱스 사용함
+- NULL값을 무시(제외)
 
 - 자동 증가, 자동 감소 번호 매길때 주로 사용함
 
@@ -82,7 +83,7 @@ INSERT INTO emp(empno,ename,hiredate,deptno) VALUES((SELECT MAX(empno)+1 FROM em
 
 
 #### ```SUM``` : 합계 , ```AVG``` : 평균값
-
+- NULL값을 무시(제외)
 
 ```
 -- 급여의 평균과 총합계를 구하여라
