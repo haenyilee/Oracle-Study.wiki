@@ -1,0 +1,231 @@
+# 목차 : 4장 JOIN을 배웁니다
+Cartesian Product(카티션 곱)
+EQUI Join(등가 조인)
+Non-Equi Join(비등가 조인)
+OUTER Join(아우터 조인)
+SELF Join
+
+
+
+
+
+# JOIN
+- 하나의 SQL 명령문에 의해 여러개의 테이블에서 사용자가 요청한 데이터를 가지고 와 조회할 수 있는 기능
+
+# JOIN의 종류
+### Cartesian Product(카티션 곱)
+
+
+
+### INNER JOIN 
+- 교집합
+- 다른 테이블에서 데이터를 가져와서 연결
+- NULL값일때 처리가 불가능 => NULL값 처리를 위해서 기능을 확장한 것이 OUTER JOIN 
+- 종류 : EQUI Join(등가 조인) , Non-Equi Join(비등가 조인)
+
+### INNER JOIN | (1) ```EQUI_JOIN``` : 가장 많이 사용되는 기술
+<HTML>
+<table>
+<tr>
+<th colspan=4>EQUI_JOIN의 형식</th>
+</tr>
+<tr>
+<th>오라클조인</th><th>ANSI 조인</th><th>NATURAL 조인</th><th>JOIN-USING</th>
+</tr>
+<tr>
+<td colspan=2>컬럼명이 다를 수 있다</td><td colspan=2>반드시 같은 컬럼명이 존재해야함</td>
+</tr>
+
+<tr>
+<td></td><td colspan=2>컬럼명이 같을 때 사용 권장</td><td></td>
+</tr>
+<tr>
+<td>오라클에서만 사용하는 쿼리문장</td><td>전체데이터베이스에서 사용하는 쿼리</td><td> </td><td> </td>
+</tr>
+<tr>
+<td>SELECT 컬럼명,컬럼명...<br>
+FROM 테이블명,테이블명...<br>
+WHERE 테이블명.col=테이블명.col<br>
+(컬럼명이 다른 경우에는 <br> <i>테이블명(별칭). <i> 생략 가능)</td>
+<td>
+SELECT 컬럼명, 컬럼명..<br>
+FROM 테이블명 <br>
+(INNER) JOIN 테이블명<br>
+ON 테이블명.col=테이블명.col
+</td>
+<td>
+SELECT 컬럼명1,컬럼명2....<br>
+FROM 테이블명A <br>
+NATURAL JOIN 테이블명B;
+</td>
+<td>
+SELECT 컬럼명1,컬럼명2....<br>
+FROM 테이블명A <br>
+JOIN 테이블명B USING(deptno);
+</td>
+</tr>
+<tr>
+<td></td><td></td><td></td><td></td>
+</tr>
+</table>
+</HTML>
+
+- (참고) 테이블 별칭 
+  - 테이블명이 길 때 사용
+  - as 안붙여줘도 됨
+```oracle
+table : emp,dept
+SELECT 컬럼명....
+FROM emp e, dept d;
+```
+
+- ```오라클 조인``` : 컬럼명이 다를 수도 있다 , 오라클에서만 사용하는 쿼리문장
+
+```
+SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d WHERE e.deptno=d.deptno ORDER BY ename;
+```
+
+
+```oracle
+SELECT empno,ename,job,mgr,hiredate,sal,comm,deptno,dname,loc FROM emp e,dept d
+                                             *
+ERROR at line 1:
+ORA-00918: column ambiguously defined
+```
+
+```
+SELECT empno,ename,job,mgr,hiredate,sal,comm,deptno,dname,loc FROM emp e,dept d WHERE e.deptno=d.deptno
+                                             *
+ERROR at line 1:
+ORA-00918: column ambiguously defined
+```
+
+
+```
+-- 궁금한점? where조건을 걸고 안걸고의 차이가 궁금함.. 무슨 원리로 where이 없으면 이름당 4개씩 출력되는지... ==> 카디션곱
+SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d WHERE e.deptno=d.deptno ORDER BY ename;
+SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d ORDER BY ename;
+```
+
+```
+-- JOIN 2번 걸기(emp + dept + salgrade)
+SELECT empno,ename,job,mgr,hiredate,sal,comm,emp.deptno,dname, loc,grade     // deptno에 별칭 꼭 작성해줘야함
+FROM emp,dept, salgrade 
+WHERE emp.deptno=dept.deptno  
+AND sal BETWEEN losal AND hisal;  // 조건을 여러개 걸때는 AND로 연결
+```
+
+```
+-- 이름이 SCOTT인 사원의 이름, 입사일, 부서명, 근무지 출력
+SELECT ename, hiredate, dname, loc 
+FROM emp, dept
+WHERE emp.deptno=dept.deptno
+AND ename='SCOTT';
+```
+
+
+
+
+- ```ANSI 조인```  : 컬럼명이 다를 수도 있다 , 전체 데이터베이스에서 사용하는 쿼리
+  - JOIN 2번 걸기 : 오라클조인 형식처럼 ```AND```사용 불가 , JOIN~ON을 여러번 사용해줘야함
+
+
+```
+SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e JOIN dept d ON e.deptno=d.deptno;
+```
+
+
+
+```
+-- JOIN 2번 걸기(emp + dept + salgrade)
+SELECT empno,ename,job,mgr,hiredate,sal,comm,emp.deptno,dname, loc,grade 
+FROM emp 
+JOIN dept
+ON emp.deptno=dept.deptno 
+JOIN salgrade 
+ON sal BETWEEN losal AND hisal;
+```
+
+
+```
+-- 이름이 SCOTT인 사원의 이름, 입사일, 부서명, 근무지 출력
+SELECT ename, hiredate, dname, loc 
+FROM emp
+JOIN dept 
+ON emp.deptno=dept.deptno 
+WHERE emp.ename='SCOTT';
+```
+
+
+
+
+- ```NATURAL 조인``` : 반드시 같은 컬럼명이 존재해야함
+  - 별칭을 안줘도 됨
+```
+SELECT empno,ename,job,mgr,hiredate,sal,comm,deptno,dname,loc FROM emp NATURAL JOIN dept;
+```
+
+
+
+
+- ```JOIN-USING``` : 반드시 같은 컬럼명이 존재해야함
+
+```
+SELECT empno,ename,job,mgr,hiredate,sal,comm,deptno,dname,loc 
+FROM emp JOIN dept USING(deptno);
+```
+
+
+
+### INNER JOIN | (2) ```NON_EQUI_JOIN```
+- EQUI_JOIN과의 차이점
+  - EQUI_JOIN은 ```=``` (등위연산자)
+  - NATURAL-JOIN과 JOIN~USING은 사용하지 못한다(컬럼명이 무조건 같아야하니까...?)
+  - 연산자를 사용하되, ```=```이 아닌 연산자를 주로 사용한다
+  - 비교연산자 , BETWEEN~AND 연산자를 주로 사용한다.
+
+```
+-- emp 테이블의 sal컬럼이 salgrade테이블의 losal과 hisal사이에 있을때 join시켜라?
+SELECT empno,ename,job,mgr,hiredate,sal,comm,deptno,grade 
+FROM emp,salgrade 
+WHERE sal BETWEEN losal AND hisal;
+```
+
+
+
+
+
+### OUTER JOIN
+- UNION과 유사, 합집합
+- 다른 테이블에서 데이터를 가져와서 연결
+- INNER JOIN +@
+- NULL값일때도 처리할 수 있음
+
+### SELF JOIN
+- 같은 테이블에서 데이터 연결
+
+```
+-- emp 테이블 내에서 사수가 같은 사람들의 이름을 출력하시오
+```
+|empno|mgr|ename|
+|-----|---|-----|
+|7788|7566|SCOTT|
+
+|empno|mgr|ename|
+|-----|---|-----|
+|7566|7839|JONES|
+
+```
+// null값이 있는 것은 검색하지 못함
+
+SELECT e1.ename "본인" , e2.ename "사수" 
+FROM emp e1,emp e2    // 같은 테이블 사용할 경우 별칭 사용 필수!
+WHERE e1.mgr=e2.empno;
+
+
+// null값까지 검색하고 싶을 때
+
+SELECT e1.ename "본인" , e2.ename "사수" 
+FROM emp e1,emp e2 
+WHERE e1.mgr=e2.empno(+);
+```
