@@ -33,6 +33,12 @@ SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept 
 ### ```EQUI_JOIN``` : 등가조인
 - 가장 많이 사용되는 기술
 - 연산자 ```=``` : 같은 값일때 가져오기
+- (예시) EMP테이블의 deptno와 DEPT테이블의 deptno가 같을 때, DEPT테이블의 loc, dept컬럼을 가져와라
+  - DEPT테이블의 deptno는 ```Primary Key (기본키)```
+  - EMP테이블의 deptno는 ```Foreign Key (참조키) ```
+
+
+- 등가조인의 형식
 <HTML>
 <table>
 <tr>
