@@ -83,7 +83,9 @@ INSERT INTO emp(empno,ename,hiredate,deptno) VALUES((SELECT MAX(empno)+1 FROM em
 
 
 #### ```SUM``` : 합계 , ```AVG``` : 평균값
-- NULL값을 무시(제외)
+- NULL값을 무시(제외) 
+- AVG 구할 때는 ROUND로 소수점 정리해주기
+- SUM 구할 때는 TO_STRING으로 천의 자리 구분해주기
 
 ```
 -- 급여의 평균과 총합계를 구하여라
