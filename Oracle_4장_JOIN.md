@@ -56,9 +56,9 @@ SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept 
 </tr>
 <tr>
 <td align=center>오라클에서만 사용</td>
-<td align=center>전체데이터베이스에서 <br> 표준화된 형식</td>
-<td> </td>
-<td> </td>
+<td align=center>전체데이터베이스 <br> 표준화 형식</td>
+<td align=center>오라클에서만 사용</td>
+<td align=center>오라클에서만 사용</td>
 </tr>
 <tr>
 <td>SELECT 컬럼명,컬럼명...<br>
