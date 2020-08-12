@@ -41,12 +41,15 @@ NVL,
 ## 단일행함수 VS 복수행함수
 - 단일행함수 : 한줄씩(ROW) 바꿔나가는 함수
   - 예) 한줄씩 검색해서 NULL값을 없애라(변환함수)
+
+![](https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F23133E34550799AE17)
+
 - 복수행함수 : 전체 ROW를(열)를 대상으로 데이터를 가져오는 함수
   - 예) 부서번호가 10번은 사람들을 찾아라 => 부서번호 열 전체를 검색해야함
 
 # 단일행함수
-![](https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F23133E34550799AE17)
 
+![](https://lh3.googleusercontent.com/proxy/k3q9SNd9nbMY29J3SMyqbqbr3hKmiHz_SqxWkjvUJbj9Lzz23lJuvAevoJeqoIZzVvitigqCNeXvLTVIAQKYSnHdZf01A4Ksr8lKtiD2cReGiWw)
 
 # 문자 함수
 
