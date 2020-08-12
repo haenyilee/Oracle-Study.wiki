@@ -1,4 +1,4 @@
-# 목차 : 4장 JOIN을 배웁니다
+## 목차 : 4장 JOIN을 배웁니다
 Cartesian Product(카티션 곱)
 EQUI Join(등가 조인)
 Non-Equi Join(비등가 조인)
