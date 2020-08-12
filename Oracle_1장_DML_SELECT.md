@@ -182,7 +182,7 @@ ORDER BY 컬럼명(ASC|DESC)
   - 옵션들의 순서 틀리면 오류발생
 
 ### DML_SELECT_옵션조건 | WHERE : 조건검색(자바의 if조건문과 같은 용도)
-- 형식 : ```WHERE``` _컬럼명_ _연산자_ _값_
+- 형식 : ``` WHERE  컬럼명  연산자  값 ```
     - 날짜, 문자는 작은 따옴표(' ') 안에 작성해야 함
     - 숫자는 작은따옴표(' ')를 사용하지 않음
     - 값은 대소문자를 구분한다.(명령어는 구분X)
@@ -190,13 +190,16 @@ ORDER BY 컬럼명(ASC|DESC)
 ```
 -- 80년도에 입사한 사람 찾기
 SQL> select ename, sal,hiredate from emp where hiredate>='80/01/01' and hiredate<='80/12/31';
-
+```
+```
 -- 이름중에 KING이 들어간 사람
 WHERE ename='KING';
-
+```
+```
 -- 이름중에 알파벳순서가 K보다 뒤인 사람 찾기
 WHERE ename>'KING';
-
+```
+```
 -- 이름중에 알파벳순서가 K보다 앞인 사람 찾기
 WHERE ename<'KING';
 ```
@@ -217,7 +220,8 @@ ENAME                       SAL       COMM   SAL+COMM
 -------------------- ---------- ---------- ----------
 SMITH                       800
 ALLEN                      1600        300       1900
-
+```
+```
 -- NULL값을 처리하여 더한 경우
 SQL> SELECT ename,sal,comm,sal+NVL(comm,0) FROM emp;
 ENAME                       SAL       COMM SAL+NVL(COMM,0)
