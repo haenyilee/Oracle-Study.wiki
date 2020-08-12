@@ -32,7 +32,7 @@
 3. HAVING 절을 사용해 그룹핑한 조건으로 검색하기
 4. 반드시 알아야 하는 다양한 분석 함수들
 
-## 4장 JOIN을 배웁니다
+## [4장](https://github.com/haenyilee/Oracle_Basic/wiki/Oracle_SQL_JOIN) JOIN을 배웁니다
 1. Cartesian Product(카티션 곱)
 2. EQUI Join(등가 조인)
 3. Non-Equi Join(비등가 조인)
