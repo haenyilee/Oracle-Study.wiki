@@ -15,6 +15,11 @@ SELF Join
 # JOIN의 종류
 ### Cartesian Product(카티션 곱)
 
+```
+-- 궁금한점? where조건을 걸고 안걸고의 차이가 궁금함.. 무슨 원리로 where이 없으면 이름당 4개씩 출력되는지... ==> 카디션곱
+SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d WHERE e.deptno=d.deptno ORDER BY ename;
+SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d ORDER BY ename;
+```
 
 
 ### INNER JOIN 
@@ -101,11 +106,6 @@ ORA-00918: column ambiguously defined
 ```
 
 
-```
--- 궁금한점? where조건을 걸고 안걸고의 차이가 궁금함.. 무슨 원리로 where이 없으면 이름당 4개씩 출력되는지... ==> 카디션곱
-SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d WHERE e.deptno=d.deptno ORDER BY ename;
-SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d ORDER BY ename;
-```
 
 ```
 -- JOIN 2번 걸기(emp + dept + salgrade)
