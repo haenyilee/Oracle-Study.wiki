@@ -25,10 +25,14 @@ SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept 
 ### INNER JOIN 
 - 교집합
 - 다른 테이블에서 데이터를 가져와서 연결
-- NULL값일때 처리가 불가능 => NULL값 처리를 위해서 기능을 확장한 것이 OUTER JOIN 
+- NULL값일때 처리가 불가능
+  - NULL값이 있는 경우에는 처리하지 않는다.
+  - NULL값 처리를 위해서 기능을 확장한 것이 OUTER JOIN
 - 종류 : EQUI Join(등가 조인) , Non-Equi Join(비등가 조인)
 
-### INNER JOIN | (1) ```EQUI_JOIN``` : 가장 많이 사용되는 기술
+### ```EQUI_JOIN``` : 등가조인
+- 가장 많이 사용되는 기술
+- 연산자 ```=``` : 같은 값일때 가져오기
 <HTML>
 <table>
 <tr>
@@ -45,8 +49,8 @@ SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept 
 <td></td><td colspan=2 align=center>컬럼명이 같을 때 사용 권장</td><td></td>
 </tr>
 <tr>
-<td align=center>오라클에서만 사용하는 쿼리문장</td>
-<td align=center>전체데이터베이스에서 사용하는 쿼리</td>
+<td align=center>오라클에서만 사용</td>
+<td align=center>전체데이터베이스에서 <br> 표준화된 형식</td>
 <td> </td>
 <td> </td>
 </tr>
