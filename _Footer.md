@@ -26,7 +26,7 @@
 6. 정규식(Regular Expression) 함수로 다양한 조건 조회하기
 7. 11g에서 추가된 정규식 함수
 
-## 3장 SQL 복수행 함수(그룹 함수)를 배웁니다
+## [3장](https://github.com/haenyilee/Oracle_Basic/wiki/Oracle_SQL_%EC%A7%91%ED%95%A9%ED%95%A8%EC%88%98(%EB%8B%A4%EC%A4%91%ED%96%89%ED%95%A8%EC%88%98)) SQL 복수행 함수(그룹 함수)를 배웁니다
 1. GROUP 함수의 종류
 2. GROUP BY 절을 사용해 특정 조건으로 세부적인 그룹화하기
 3. HAVING 절을 사용해 그룹핑한 조건으로 검색하기
