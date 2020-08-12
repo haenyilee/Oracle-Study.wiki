@@ -331,6 +331,10 @@ SQL> SELECT * FROM emp WHERE sal>=1500 OR sal<=3000;
 
 
 ### WHERE_연산자 | ```NULL``` : 아예 값이 없는 것
+
+- 값이 NULL인 경우에는 연산처리가 안된다.
+  - 오라클에서 null과 연산하면 null값이 나온다 (EX. 10 + null = null)
+
 - ```IS NULL``` : NULL값일 경우에 처리하는 연산자
 
 ```
@@ -348,7 +352,7 @@ SQL> SELECT ename,hiredate,job FROM emp WHERE mgr IS NULL;
 SQL> SELECT ename,comm FROM emp WHERE comm IS NOT NULL;
 ```
 
-- 오라클에서 null과 연산하면 null값이 나온다(10+null=null)
+
 
 ### WHERE_연산자 | ```IN``` : OR가 여러개일 경우에 대체하는 연산자
 - ```IN``` 
@@ -412,8 +416,8 @@ SQL> SELECT * FROM emp WHERE hiredate NOT BETWEEN '81/01/01' AND '81/12/31';
   - 'A%'    : A로 시작하는 모든 문자열     (자바 : startsWith()와 유사)
   - '%A'    : A로 끝나는 모든 문자열       (자바 : endsWith()와 유사)
   - '%A%'   : A를 포함하고 있는 모든 문자열 (자바 : contains()와 유사)
-  - '%'||?||'%' : 무슨데이터 들어갈지 모르는 경우(1개)
-  - '%'||?,?||'%' : 무슨데이터 들어갈지 모르는 경우(2개)  
+  - '%' || ? || '%' : 무슨데이터 들어갈지 모르는 경우(1개)
+  - '%' || ?,? || '%' : 무슨데이터 들어갈지 모르는 경우(2개)  
 [like 연산자의 변수 처리 및 예제](https://oingbong.tistory.com/112)  
 [?의 역할 : preparedStatement](https://cocodo.tistory.com/11)  
 [LIKE와 preparedStatement](http://cocagolau.blogspot.com/2014/04/sql-prepared-statement-like.html)  
