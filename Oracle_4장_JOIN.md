@@ -133,14 +133,6 @@ ORA-00918: column ambiguously defined
 
 
 ```
--- JOIN 2번 걸기(emp + dept + salgrade)
-SELECT empno,ename,job,mgr,hiredate,sal,comm,emp.deptno,dname, loc,grade     // deptno에 별칭 꼭 작성해줘야함
-FROM emp,dept, salgrade 
-WHERE emp.deptno=dept.deptno  
-AND sal BETWEEN losal AND hisal;  // 조건을 여러개 걸때는 AND로 연결
-```
-
-```
 -- 이름이 SCOTT인 사원의 이름, 입사일, 부서명, 근무지 출력
 SELECT ename, hiredate, dname, loc 
 FROM emp, dept
@@ -161,15 +153,7 @@ SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e JOIN 
 
 
 
-```
--- JOIN 2번 걸기(emp + dept + salgrade)
-SELECT empno,ename,job,mgr,hiredate,sal,comm,emp.deptno,dname, loc,grade 
-FROM emp 
-JOIN dept
-ON emp.deptno=dept.deptno 
-JOIN salgrade 
-ON sal BETWEEN losal AND hisal;
-```
+
 
 
 ```
@@ -217,6 +201,27 @@ WHERE sal BETWEEN losal AND hisal;
 ```
 
 
+```
+// ORACLE-JOIN
+-- JOIN 2번 걸기(emp + dept + salgrade)
+SELECT empno,ename,job,mgr,hiredate,sal,comm,emp.deptno,dname, loc,grade     // deptno에 별칭 꼭 작성해줘야함
+FROM emp,dept, salgrade 
+WHERE emp.deptno=dept.deptno  
+AND sal BETWEEN losal AND hisal;  // 조건을 여러개 걸때는 AND로 연결
+```
+
+
+
+```
+// ANSI-JOIN
+-- JOIN 2번 걸기(emp + dept + salgrade)
+SELECT empno,ename,job,mgr,hiredate,sal,comm,emp.deptno,dname, loc,grade 
+FROM emp 
+JOIN dept
+ON emp.deptno=dept.deptno 
+JOIN salgrade 
+ON sal BETWEEN losal AND hisal;
+```
 
 
 
