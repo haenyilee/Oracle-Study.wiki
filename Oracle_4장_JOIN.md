@@ -13,16 +13,31 @@
 - 하나의 SQL 명령문에 의해 여러개의 테이블에서 사용자가 요청한 데이터를 가지고 와 조회할 수 있는 기능
 
 # JOIN의 종류
-## Cartesian Product(카티션 곱)
+- 카티션곱
+- INNER JOIN
+- OUTER JOIN
+- SELF JOIN
+
+# Cartesian Product(카티션 곱)
 
 ```
--- 궁금한점? where조건을 걸고 안걸고의 차이가 궁금함.. 무슨 원리로 where이 없으면 이름당 4개씩 출력되는지... ==> 카디션곱
-SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d WHERE e.deptno=d.deptno ORDER BY ename;
-SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept d ORDER BY ename;
+-- 궁금한점? 
+where조건을 걸고 안걸고의 차이가 궁금함.. 
+무슨 원리로 where이 없으면 이름당 4개씩 출력되는지... ==> 카디션곱
+
+// INNER JOIN
+SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc 
+FROM emp e,dept d WHERE e.deptno=d.deptno 
+ORDER BY ename;
+
+// 카디션 곱
+SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc 
+FROM emp e,dept d 
+ORDER BY ename;
 ```
 
 
-## INNER JOIN 
+# INNER JOIN 
 - 교집합
 - 다른 테이블에서 데이터를 가져와서 연결
 - NULL값일때 처리가 불가능
@@ -205,13 +220,13 @@ WHERE sal BETWEEN losal AND hisal;
 
 
 
-## OUTER JOIN
+# OUTER JOIN
 - UNION과 유사, 합집합
 - 다른 테이블에서 데이터를 가져와서 연결
 - INNER JOIN +@
 - NULL값일때도 처리할 수 있음
 
-## SELF JOIN
+# SELF JOIN
 - 같은 테이블에서 데이터 연결
 
 ```
