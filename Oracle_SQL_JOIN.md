@@ -38,14 +38,17 @@ SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e,dept 
 <th>오라클조인</th><th>ANSI 조인</th><th>NATURAL 조인</th><th>JOIN-USING</th>
 </tr>
 <tr>
-<td colspan=2>컬럼명이 다를 수 있다</td><td colspan=2>반드시 같은 컬럼명이 존재해야함</td>
+<td colspan=2 align=center>컬럼명이 다를 수 있다</td><td colspan=2 align=center>반드시 같은 컬럼명이 존재해야함</td>
 </tr>
 
 <tr>
-<td></td><td colspan=2>컬럼명이 같을 때 사용 권장</td><td></td>
+<td></td><td colspan=2 align=center>컬럼명이 같을 때 사용 권장</td><td></td>
 </tr>
 <tr>
-<td>오라클에서만 사용하는 쿼리문장</td><td>전체데이터베이스에서 사용하는 쿼리</td><td> </td><td> </td>
+<td align=center>오라클에서만 사용하는 쿼리문장</td>
+<td align=center>전체데이터베이스에서 사용하는 쿼리</td>
+<td> </td>
+<td> </td>
 </tr>
 <tr>
 <td>SELECT 컬럼명,컬럼명...<br>
@@ -68,9 +71,6 @@ SELECT 컬럼명1,컬럼명2....<br>
 FROM 테이블명A <br>
 JOIN 테이블명B USING(deptno);
 </td>
-</tr>
-<tr>
-<td></td><td></td><td></td><td></td>
 </tr>
 </table>
 </HTML>
