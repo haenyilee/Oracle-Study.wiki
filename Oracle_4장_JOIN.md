@@ -230,6 +230,15 @@ ON sal BETWEEN losal AND hisal;
 - 다른 테이블에서 데이터를 가져와서 연결
 - INNER JOIN +@
 - NULL값일때도 처리할 수 있음
+  - (예시) 이름, 부서위치를 출력하는데 BOSTON도 출력되도록 하시오
+    - 없는 쪽에 (+)붙이면 null값도 출력됨
+```
+-- Right OUTER JOIN
+// emp.deptno에 없는데 dept.deptno에 있는 값을 가져와야하니까 Right에 (+)붙여주면 됨
+SELECT ename,loc FROM emp,dept WHERE emp.deptno(+)=dept.deptno;
+```
+
+
 
 # SELF JOIN
 - 같은 테이블에서 데이터 연결
