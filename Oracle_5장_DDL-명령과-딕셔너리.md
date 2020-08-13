@@ -51,8 +51,8 @@ ROLLBACK<br>
 
 
 # CREATE
-TABLE, VIEW , SEQUENCE , INDEX , PL/SQL
-PL/SQL => PROCEDURE , FUNCTION , TRIGGER
+- TABLE, VIEW , SEQUENCE , INDEX , PL/SQL
+- PL/SQL => PROCEDURE , FUNCTION , TRIGGER
 
 형식)
 1. CAST : 복사
@@ -87,8 +87,32 @@ ALTER TABLE table_name ADD 컬럼명 데이터형;
 ALTER TABLE DROP COLUMN 컬럼명;
 ```
 
+- 컬럼 이름 변경
+```
+ALTER TABLE table_name RENAME COLUMN 이전컬럼명 TO 변경컬럼명;
+```
+
 - 컬럼 데이터 변경
-`
+```
+ALTER TABLE MODIFY COLUMN 컬럼명 데이터형;
+```
+
+
+# TRUNCATE : 데이터만 삭제 ,  복구불가
+```
+TRUNCATE TABLE table_name;
+``` 
+
+# RENAME : 테이블 이름 변경
+```
+RENAME 이전 테이블명 TO 변경할 테이블명;
+```
+
+# read only : 읽기 전용으로 변경 
+- SELECT만 이용 가능
+```
+ALTER TABLE table_name read only
+```
 
 
 
