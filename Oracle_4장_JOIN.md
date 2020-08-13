@@ -12,7 +12,7 @@
 # JOIN
 - 하나의 SQL 명령문에 의해 여러개의 테이블에서 사용자가 요청한 데이터를 가지고 와 조회할 수 있는 기능
 
-- JOIN의 종류
+#### JOIN의 종류
 
 ![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.dofactory.com%2Fsql%2Fjoin&psig=AOvVaw1wTs1RJA9s-oMUGU1QdncR&ust=1597364290194000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCIjb0u3zlusCFQAAAAAdAAAAABAP)
 
@@ -243,8 +243,8 @@ ON sal BETWEEN losal AND hisal;
 SELECT ename,loc FROM emp,dept WHERE emp.deptno(+)=dept.deptno;
 ```
 
-- OUTER JOIN의 종류 (NULL의 위치의 반대?)
-1. LEFT OUTER JOIN : INTERSECT + MINUS
+## OUTER JOIN의 종류 (NULL의 위치의 반대?)
+#### 1. LEFT OUTER JOIN : INTERSECT + MINUS
   - 오라클조인
 ```
 SELECT A.col , B.col
@@ -261,7 +261,7 @@ ON A.col=B.col   // A-B
 
 
 
-2. RIGHT OUTER JOIN : INTERSECT + MINUS
+#### 2. RIGHT OUTER JOIN : INTERSECT + MINUS
   - 오라클조인
 ```
 SELECT A.col , B.col
@@ -275,7 +275,7 @@ SELECT A.col , B.col
 JOIN A RIGHT OUTER JOIN B
 ON A.col=B.col   // A-B
 ```
-3. FULL OUTER JOIN : UNION
+#### 3. FULL OUTER JOIN : UNION
   - ANSI조인
 ```
 SELECT A.col , B.col
@@ -283,8 +283,71 @@ JOIN A FULL OUTER JOIN B
 ON A.col=B.col   // A-B
 ```
 
+# INNER JOIN과 OUTER JOIN 연습
+```
+SQL> select * from A;
+
+        NO TEXT
+---------- --------------------
+         1 aaa
+         2 bbb
+         3 ccc
+         4 ddd
+
+SQL> select * from B;
+
+        NO TEXT
+---------- --------------------
+         2 eee
+         3 fff
+         4 ggg
+         5 hhh
+```
+- INNER JOIN : (A ∩ B) (2, 3, 4)
+```
+SELECT A.no,A.text,B.no,B.text
+FROM A,B
+WHERE A.no=B.no;
+```
+- LEFT OUTER JOIN : (A-B) (1) + (A ∩ B) (2, 3, 4)
+```
+SELECT A.no,A.text,B.no,B.text
+FROM A,B
+WHERE A.no=B.no(+);
+```
+
+
+
+- RIGHT OUTER JOIN : (A ∩ B) (2, 3, 4) + (B-A) (5)  
+```
+SELECT A.no,A.text,B.no,B.text
+FROM A,B
+WHERE A.no(+)=B.no;
+```
+- FULL OUTER JOIN : (A ∪ B) (1,2,3,4,5)
+```
+SELECT A.no,A.text,B.no,B.text
+FROM A FULL OUTER JOIN B
+ON A.no=B.no;
+```
+
+- B집합이 A집합의 부분집합일때 OUTER JOIN의 결과는?
+```
+SELECT ename, job,hiredate,sal,dname,loc 
+FROM emp,dept 
+WHERE emp.deptno=dept.deptno;
+
+SELECT ename, job,hiredate,sal,dname,loc 
+FROM emp,dept 
+WHERE emp.deptno=dept.deptno(+);
+
+// 결과값 같음
+```
+
+
 # SELF JOIN
 - 같은 테이블에서 데이터 연결
+- NULL값은 출력하지 않음
 
 ```
 -- emp 테이블 내에서 사수가 같은 사람들의 이름을 출력하시오
@@ -303,11 +366,24 @@ ON A.col=B.col   // A-B
 SELECT e1.ename "본인" , e2.ename "사수" 
 FROM emp e1,emp e2    // 같은 테이블 사용할 경우 별칭 사용 필수!
 WHERE e1.mgr=e2.empno;
+```
 
+```
+// null값까지 검색하고 싶을 때 => OUTER JOIN 사용해야함
 
-// null값까지 검색하고 싶을 때
-
+-- LEFT OUTER JOIN
 SELECT e1.ename "본인" , e2.ename "사수" 
 FROM emp e1,emp e2 
 WHERE e1.mgr=e2.empno(+);
+
+-- RIGHT OUTER JOIN
+SELECT e1.ename "본인" , e2.ename "사수" 
+FROM emp e1,emp e2 
+WHERE e1.mgr(+)=e2.empno;
+
+-- FULL OUTER JOIN
+SELECT e1.ename "본인" , e2.ename "사수" 
+FROM emp e1 FULL OUTER JOIN emp e2 
+ON e1.mgr=e2.empno;
 ```
+
