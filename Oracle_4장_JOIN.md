@@ -12,11 +12,14 @@
 # JOIN
 - 하나의 SQL 명령문에 의해 여러개의 테이블에서 사용자가 요청한 데이터를 가지고 와 조회할 수 있는 기능
 
-# JOIN의 종류
-- 카티션곱
-- INNER JOIN
-- OUTER JOIN
-- SELF JOIN
+- JOIN의 종류
+
+![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.dofactory.com%2Fsql%2Fjoin&psig=AOvVaw1wTs1RJA9s-oMUGU1QdncR&ust=1597364290194000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCIjb0u3zlusCFQAAAAAdAAAAABAP)
+
+  - 카티션곱
+  - INNER JOIN
+  - OUTER JOIN
+  - SELF JOIN
 
 # Cartesian Product(카티션 곱)
 
@@ -151,8 +154,10 @@ AND ename='SCOTT';
 SELECT empno,ename,job,mgr,hiredate,sal,comm,e.deptno,dname,loc FROM emp e JOIN dept d ON e.deptno=d.deptno;
 ```
 
-
-
+INSERT INTO B VALUES(2,'eee');
+INSERT INTO B VALUES(2,'eee');
+INSERT INTO B VALUES(2,'eee');
+INSERT INTO B VALUES(2,'eee');
 
 
 
@@ -228,7 +233,7 @@ ON sal BETWEEN losal AND hisal;
 # OUTER JOIN
 - UNION과 유사, 합집합
 - 다른 테이블에서 데이터를 가져와서 연결
-- INNER JOIN +@
+- INNER JOIN값 + @ (NULL)
 - NULL값일때도 처리할 수 있음
 - (예시) 이름, 부서위치를 출력하는데 BOSTON도 출력되도록 하시오
   - 없는 쪽에 (+)붙이면 null값도 출력됨
@@ -238,7 +243,45 @@ ON sal BETWEEN losal AND hisal;
 SELECT ename,loc FROM emp,dept WHERE emp.deptno(+)=dept.deptno;
 ```
 
+- OUTER JOIN의 종류 (NULL의 위치의 반대?)
+1. LEFT OUTER JOIN : INTERSECT + MINUS
+  - 오라클조인
+```
+SELECT A.col , B.col
+FROM A , B
+WHERE A.col=B.col(+)   // INNER JOIN +(A-B)
+```
 
+  - ANSI조인
+```
+SELECT A.col , B.col
+JOIN A LEFT OUTER JOIN B
+ON A.col=B.col   // A-B
+```
+
+
+
+2. RIGHT OUTER JOIN : INTERSECT + MINUS
+  - 오라클조인
+```
+SELECT A.col , B.col
+FROM A , B
+WHERE A.col(+)=B.col   // INNER JOIN+(B-A)
+```
+
+  - ANSI조인
+```
+SELECT A.col , B.col
+JOIN A RIGHT OUTER JOIN B
+ON A.col=B.col   // A-B
+```
+3. FULL OUTER JOIN : UNION
+  - ANSI조인
+```
+SELECT A.col , B.col
+JOIN A FULL OUTER JOIN B
+ON A.col=B.col   // A-B
+```
 
 # SELF JOIN
 - 같은 테이블에서 데이터 연결
