@@ -57,11 +57,12 @@ ROLLBACK<br>
 형식)
 1. CAST : 복사
 - 기존에 존재하는 테이블을 복사 
+
 ```
 CREATE TABLE table_name
 AS
    SELECT ~
-``
+```
 
 2. 새로운 테이블 제작 (테이블 저장하는 공간)
 ```
@@ -121,13 +122,32 @@ SELECT ename,sal FROM emp WHERE sal<(SELECT AVG(sal) FROM emp);
 
 # 테이블 제작 방식
 #### 1. 테이블 복사
+- 복사
+```
 CREATE TABLE myDept 
 AS SELECT * FROM dept;
+```
 
+- 특정 조건 성립할때만 복사
+```
 CREATE TABLE myEmpDept 
 AS SELECT empno,ename,job,hiredate,sal,emp.deptno,dname,loc 
 FROM emp, dept
 WHERE emp.deptno=dept.deptno;
+```
+
+- 컬럼명만 복사해오려면? => 값을 가져오는 조건이 false가 되면 됨
+  - WHERE 뒤에 false가 나오는 어떤 조건을 줘도 상관 없음
+    - ORDER BY처럼 첫 번째 칼럼과 두 번째 칼럼이 같을때라고 쓴 조건이 아님
+```
+CREATE TABLE new_emp2(no,name,hiredate)
+AS SELECT no,name,hiredate 
+FROM new_emp
+WHERE 1=2;
+```
+
+
+- WHERE절 뒤에 false가 나오도록하면 내용은 복사하지 않고 
 
 
 #### 2. 사용자 정의
