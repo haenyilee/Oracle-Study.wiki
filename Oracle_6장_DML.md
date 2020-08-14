@@ -323,9 +323,27 @@ CREATE TABLE freeboard(
 ```
 INSERT INTO freeboard(no,name,subject,content,pwd) 
 VALUES(1,'홍길동','자유게시판만들기','CURD~~','1233');
-VALUES(1,'홍길동','자유게시판만들기','CURD~~','1233');
-VALUES(1,'홍길동','자유게시판만들기','CURD~~','1233');
-VALUES(1,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(2,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(3,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(4,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(5,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(6,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(7,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(8,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(9,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(10,'홍길동','자유게시판만들기','CURD~~','1233');
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(11,'홍길동','자유게시판만들기','CURD~~','1233');
+COMMIT;
 ```
 
 ```
