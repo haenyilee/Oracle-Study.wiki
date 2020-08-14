@@ -159,8 +159,8 @@ SELECT * FROM dept;
 ```
 
 
-#### 5. 부서별로 emp 테이블 만들기
-- 부서별 표 형식 만들기
+#### 5. 부서별로 나눠서 emp 테이블 만들기
+- 부서별로 나눠서 형식만 있는 표 만들기
 ```
 -- 실행
 CREATE TABLE emp10
@@ -209,12 +209,20 @@ SELECT empno,ename,job,hiredate,deptno FROM emp;
 - 테이블 만들기 
 ```
 CREATE TABLE emp1 AS SELECT * FROM emp WHERE 1=2;
-CREATE TABLE emp1 AS SELECT * FROM emp WHERE 1=2;
-CREATE TABLE emp1 AS SELECT * FROM emp WHERE 1=2;
+CREATE TABLE emp2 AS SELECT * FROM emp WHERE 1=2;
+CREATE TABLE emp3 AS SELECT * FROM emp WHERE 1=2;
+CREATE TABLE emp4 AS SELECT * FROM emp WHERE 1=2;
+```
 
-
-
-
+- 월별로 분리해서 값 집어넣기
+```
+INSERT ALL 
+WHEN TO_CHAR(hiredate,'MM') BETWEEN 01 AND 03 THEN INTO emp1
+WHEN TO_CHAR(hiredate,'MM') BETWEEN 04 AND 06 THEN INTO emp2
+WHEN TO_CHAR(hiredate,'MM') BETWEEN 07 AND 09 THEN INTO emp3
+WHEN TO_CHAR(hiredate,'MM') BETWEEN 10 AND 12 THEN INTO emp4 
+SELECT * FROM emp;
+```
 
 
 
