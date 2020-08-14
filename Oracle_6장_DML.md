@@ -1,36 +1,47 @@
-6장 DML로 데이터를 관리하는 방법을 배웁니다
+6장 
 
-# INSERT(새로운 데이터 입력하기)
-(#전체-추가)
-(#원하는-데이터만 추가)
-#다른-테이블에-있는-데이터-전체를-추가
-#같은-데이터를-여러-테이블에-저장
-
-
+# INSERT : 새로운 데이터 입력하기
+### INSERT 유형
+1. [전체 추가](#전체-추가)
+2. [특정 칼럼만 추가](#원하는-데이터만 추가)
+3. [다른 테이블 내용 전체 추가](#다른-테이블에-있는-데이터-전체를-추가)
+4. [여러 테이블에 전체 저장](#같은-데이터를-여러-테이블에-저장)
 
 ### 전체 추가
 ```
-INSERT INTO table_name VALUES(값1,값2,....)
+INSERT INTO table_name  
+VALUES(values1,values2,....)
 ```
 - 문자, 날짜는 ```' '``` 작성 필수
 - 데이터베이스 순서대로 입력
+- 모든 칼럼에 값 넣을때는 테이블 이름 뒤에 컬럼명 생략 가능
 
 ### 원하는 데이터만 추가
 ```
-INSERT INTO table_name (컬럼명1,컬럼명2...) VALUES(값1,값2,....)
+INSERT INTO table_name (column1,column2...) 
+VALUES(values1,values2,....)
 ```
-- NULL값이 허용할때 사용이 가능하다
+- values에 값을 입력하지 않으면 NULL값이 자동으로 들어간다.
 
 ### 다른 테이블에 있는 데이터 전체를 추가
 ```
 INSERT INTO table_name 
 SELECT * FROM table_name
 ```
-### 같은 데이터를 여러 테이블에 저장
 
+### 같은 데이터를 여러 테이블에 저장
 ```
 INSERT ALL
+WHEN [조건] THEN
+INTO table_name VALUES(column1,..)
+WHEN [조건] THEN
+INTO table_name VALUES(column1,..)
+WHEN [조건] THEN
+INTO table_name VALUES(column1,..)
+SELECT column1,..
+FROM table_name; 
 ```
+- 모든 컬럼을 가져오려면 VALUES 뒤에 컬럼명 생략가능
 
 
 ### INSERT연습
@@ -88,6 +99,7 @@ SQL> SELECT * FROM dept_test;
         50 영업부                       서울
         60 기획부                       부산
 ```
+
 #### 3. 부분적으로 추가하기
 - 부서번호랑, 부서이름만 있는 데이터 추가하기
 
@@ -111,6 +123,7 @@ SQL> SELECT * FROM dept_test;
         60 기획부                       부산
         70 총무부
 ```
+
 #### 4. 부분적으로 추가하기
 - DEPT테이블의 데이터 가져오기
 ```
@@ -229,6 +242,7 @@ SELECT * FROM emp;
 
 # UPDATE
 - 데이터수정
+- 형식 : 
 ```
 UPDATE table_name SET
 컬럼명=변경할값, 컬럼명=변경할 값....
@@ -236,6 +250,37 @@ UPDATE table_name SET
 [WHERE 조건]
 ```
 
+#### 예시
+- 표 COPY하기
+```
+CREATE TABLE emp_update(empno,ename,job,sal) 
+AS SELECT empno,ename,job,sal FROM emp;
+```
+- 데이터 내용 일괄 변경하기
+```
+UPDATE emp_update SET
+sal=3500;
+```
+- 데이터 내용 조건부로 변경하기
+```
+UPDATE emp_update SET
+sal=3500 
+WHERE empno=7788;
+```
+
+- job이 매니저인 사람 급여를 3200으로 바꾸기
+```
+UPDATE emp_update SET 
+sal=3200 
+WHERE job='MANAGER';
+```
+
+- job이 매니저인 사람 급여를 3200으로, 직업을 CLERK으로 바꾸기
+```
+UPDATE emp_update SET 
+sal=3300, job='CLERK'
+WHERE job='MANAGER';
+```
 
 
 # DELETE
@@ -245,8 +290,55 @@ DELETE FROM table_name
 ------------------------- 뒤에 조건 없으면 전체 데이터가 삭제됨
 [WHERE 조건]
 ```
+```
+DELETE FROM emp_update 
+WHERE ename='SCOTT' AND ; 
+```
+- 연습문제
+#### 이름에 A자가 들어가는 사람 지우기
+  - LIKE, INSTR 등 사용하기 [제어함수 참고](https://github.com/haenyilee/Oracle_Basic/wiki/Oracle_2%EC%9E%A5_%EB%8B%A8%EC%9D%BC%ED%96%89%ED%95%A8%EC%88%98#%EC%A0%9C%EC%96%B4%ED%95%A8%EC%88%98)
+  - UPPER , LOWER
+
+```
+DELETE FROM emp_update 
+WHERE ename LIKE '%A%';
+```
+
+
+#### 게시판 데이터 만들기
+- 테이블만들기
+```
+CREATE TABLE freeboard(
+    no NUMBER,
+    name VARCHAR2(34),
+    subject VARCHAR2(2000),
+    content CLOB,
+    pwd VARCHAR2(10),
+    regdate DATE DEFAULT SYSDATE,
+    hit NUMBER DEFAULT 0
+);
+```
+
+- 값 집어넣기 (**디폴트 값 지정된 부분에는 값 채우지 않도록 설정해야함**)
+```
+INSERT INTO freeboard(no,name,subject,content,pwd) 
+VALUES(1,'홍길동','자유게시판만들기','CURD~~','1233');
+VALUES(1,'홍길동','자유게시판만들기','CURD~~','1233');
+VALUES(1,'홍길동','자유게시판만들기','CURD~~','1233');
+VALUES(1,'홍길동','자유게시판만들기','CURD~~','1233');
+```
+
+```
+-- 오류주의 (**디폴트 값 넣었다고해서 컬럼 명시 안하고 VALUES에 디폴트 뺴고 INSERT하면 오류남**)
+INSERT INTO freeboard 
+VALUES(1,'홍길동','자유게시판만들기','CURD~~','1233');
+ERROR at line 1:ORA-00947: not enough values
+```
+
 
 
 # MERGE
+
+
 # UPDATE 조인
 # TRANSACTION 관리하기
