@@ -34,8 +34,8 @@ INSERT ALL
 
 
 ### INSERT연습
-1. 테이블 카피
-- 데이터는 COPY X, 테이블 형식만 COPY하기 => 어떤 문장이던 false가 나오는 조건을 주면됨
+#### 1. 테이블 카피
+- 데이터는 COPY X, 테이블 형식만 COPY하기 => 어떤 문장이던 WHERE 조건에 false가 나오는 조건을 주면됨
 ```
 -- 실행
 CREATE TABLE dept_test
@@ -61,11 +61,123 @@ SQL> DESC dept_test
  DNAME                                              VARCHAR2(14)
  LOC                                                VARCHAR2(13)
 ```
-2. 데이터 전체 추가
+#### 2. 데이터 전체 추가
+- 50, 영업부, 서울 데이터 추가하기
+- 60, 기획부, 부산 데이터 추가하기
+```
+-- 실행
+INSERT INTO dept_test VALUES(50,'영업부','서울');
+INSERT INTO dept_test VALUES(60, '기획부','부산');
+COMMIT;
+```
+```
+-- 결과
+SQL> INSERT INTO dept_test VALUES(50,'영업부','서울');
+1 row created.
 
+SQL> INSERT INTO dept_test VALUES(60, '기획부','부산');
+1 row created.
 
+SQL> COMMIT;
+Commit complete.
+
+SQL> SELECT * FROM dept_test;
+
+    DEPTNO DNAME                        LOC
+---------- ---------------------------- --------------------------
+        50 영업부                       서울
+        60 기획부                       부산
+```
+#### 3. 부분적으로 추가하기
+- 부서번호랑, 부서이름만 있는 데이터 추가하기
 
 ```
+-- 실행
+INSERT INTO dept_test (deptno,dname) VALUES(70,'총무부');
+```
+```
+-- 결과
+SQL> INSERT INTO dept_test (deptno,dname) VALUES(70,'총무부');
+1 row created.
+
+SQL> COMMIT;
+Commit complete.
+
+SQL> SELECT * FROM dept_test;
+
+    DEPTNO DNAME                        LOC
+---------- ---------------------------- --------------------------
+        50 영업부                       서울
+        60 기획부                       부산
+        70 총무부
+```
+#### 4. 부분적으로 추가하기
+- DEPT테이블의 데이터 가져오기
+```
+-- 실행
+INSERT INTO dept_test SELECT * FROM dept;
+```
+```
+-- 결과
+SQL> INSERT INTO dept_test SELECT * FROM dept;
+4 rows created.
+
+SQL> COMMIT;
+Commit complete.
+
+SQL> SELECT * FROM dept_test;
+
+    DEPTNO DNAME                        LOC
+---------- ---------------------------- --------------------------
+        50 영업부                       서울
+        60 기획부                       부산
+        70 총무부
+        10 ACCOUNTING                   NEW YORK
+        20 RESEARCH                     DALLAS
+        30 SALES                        CHICAGO
+        40 OPERATIONS                   BOSTON
+
+7 rows selected.
+```
+
+#### 5. 테이블 두 개 만들어서 dept테이블 데이터 전체 집어넣기
+- 테이블 만들기(데이터없이 형태만)
+```
+CREATE TABLE dept_test1
+AS SELECT * FROM dept WHERE 1=2;
+CREATE TABLE dept_test2
+AS SELECT * FROM dept WHERE 1=2;
+/* 커밋 날리지 않아도 자동저장됨 */
+```
+- 테이블 두 군데(teset1,test2)에 dept테이블 동시에 집어넣기
+```
+-- 실행
+INSERT ALL 
+INTO dept_test1 VALUES(deptno,dname,loc)
+INTO dept_test2 VALUES(deptno,dname,loc)
+SELECT * FROM dept;
+```
+
+
+#### 5. 부서별로 emp 테이블 만들기
+- 부서별 표 형식 만들기
+```
+-- 실행
+CREATE TABLE emp10
+AS SELECT * FROM emp WHERE 1=2;
+CREATE TABLE emp20
+AS SELECT * FROM emp WHERE 1=2;
+CREATE TABLE emp30
+AS SELECT * FROM emp WHERE 1=2;
+```
+- 나눠서 값 집어넣기
+```
+INSERT ALL 
+WHEN deptno=10 
+THEN INTO emp10(empno,ename,job,hiredate,depno)
+INSERT ALL 
+WHEN deptno=20 
+THEN INTO emp20(empno,ename,job,hiredate,depno)
 ```
 
 
