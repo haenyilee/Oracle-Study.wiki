@@ -170,15 +170,52 @@ AS SELECT * FROM emp WHERE 1=2;
 CREATE TABLE emp30
 AS SELECT * FROM emp WHERE 1=2;
 ```
-- 나눠서 값 집어넣기
+- 나눠서 모든 칼럼의 값 집어넣기
 ```
 INSERT ALL 
 WHEN deptno=10 
-THEN INTO emp10(empno,ename,job,hiredate,depno)
-INSERT ALL 
+THEN INTO emp10 VALUES(empno,ename,job,mgr,hiredate,sal,comm,deptno)
 WHEN deptno=20 
-THEN INTO emp20(empno,ename,job,hiredate,depno)
+THEN INTO emp20 VALUES(empno,ename,job,mgr,hiredate,sal,comm,deptno)
+WHEN deptno=30 
+THEN INTO emp30 VALUES(empno,ename,job,mgr,hiredate,sal,comm,deptno) 
+SELECT * FROM emp;
 ```
+
+
+- 나눠서 일부 칼럼의 값 집어넣기
+```
+-- 실행
+CREATE TABLE emp100
+AS SELECT * FROM emp WHERE 1=2;
+CREATE TABLE emp200
+AS SELECT * FROM emp WHERE 1=2;
+CREATE TABLE emp300
+AS SELECT * FROM emp WHERE 1=2;
+```
+```
+INSERT ALL 
+WHEN deptno=10 
+THEN INTO emp100(empno,ename,job,hiredate,deptno)
+WHEN deptno=20 
+THEN INTO emp200(empno,ename,job,hiredate,deptno)
+WHEN deptno=300
+THEN INTO emp30(empno,ename,job,hiredate,deptno) 
+SELECT empno,ename,job,hiredate,deptno FROM emp;
+```
+
+
+#### 6. 입사월별로 나눠서 emp 테이블 4개 만들기
+- 테이블 만들기 
+```
+CREATE TABLE emp1 AS SELECT * FROM emp WHERE 1=2;
+CREATE TABLE emp1 AS SELECT * FROM emp WHERE 1=2;
+CREATE TABLE emp1 AS SELECT * FROM emp WHERE 1=2;
+
+
+
+
+
 
 
 
