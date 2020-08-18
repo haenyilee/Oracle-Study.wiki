@@ -1,5 +1,7 @@
 6장 
 
+- 자바에서 DML은 AutoCommit
+
 # INSERT : 새로운 데이터 입력하기
 ### INSERT 유형
 1. [전체 추가](#전체-추가)
