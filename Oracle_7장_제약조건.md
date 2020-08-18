@@ -242,9 +242,23 @@ CONSTRAINT fb_email_uk UNIQUE(email)
 
 ```
 INSERT INTO freeboard(no,name,email,subject,content,pwd)
-VALUES(1,'홍길동','hong1@sist.co.kr','오라클 제약조건','제약조건=>게시판','1234')
+VALUES(1,'홍길동','hong1@sist.co.kr','오라클 제약조건','제약조건=>게시판','1234');
 INSERT INTO freeboard(no,name,email,subject,content,pwd)
-VALUES(1,'홍길동','hong1@sist.co.kr','오라클 제약조건','제약조건=>게시판','1234')
+VALUES(2,'홍길동','hong2@sist.co.kr','오라클 제약조건','제약조건=>게시판','1234');
+INSERT INTO freeboard(no,name,email,subject,content,pwd)
+VALUES(3,'홍길동','hong3@sist.co.kr','오라클 제약조건','제약조건=>게시판','1234');
+INSERT INTO freeboard(no,name,email,subject,content,pwd)
+VALUES(4,'홍길동','hong4@sist.co.kr','오라클 제약조건','제약조건=>게시판','1234');
+INSERT INTO freeboard(no,name,email,subject,content,pwd)
+VALUES(5,'홍길동','hong5@sist.co.kr','오라클 제약조건','제약조건=>게시판','1234');
+```
+
+- 오류 => 매개변수가 8개 넣겠다고 했는데 6개만 넣었으니까 오류
+```
+INSERT INTO freeboard VALUES(6,'홍길동','hong6@sist.co.kr','자유 게시판','게시판 내용 설정','1234');
+
+ERROR at line 1:
+ORA-00947: not enough values
 ```
 
 
