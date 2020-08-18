@@ -1,3 +1,8 @@
+## 목차
+제약 조건의 종류
+제약 조건 사용하기
+제약 조건 관리하기
+
 
 # 테이블 생성에 필요한 요소 
 ## 1. 테이터형
@@ -22,59 +27,146 @@
 ## 2. 제약조건
 - 오라클은 정형화된 데이터만 저장하기 때문에 사이트에 필요한 데이터만 저장할 수 있도록 하는 것이 제약조건이다.
 
-### ```NOT NULL``` : 데이터에 NULL값을 허용하지 않는다.
+
+
+### ```NOT NULL```
+- 데이터에 NULL값을 허용하지 않는다.
 - NULL값을 허용하지 않기 떄문에 반드시 입력값을 추가해야한다.
+- 컬럼레벨 (컬럼뒤)에 작성해야 한다.
+  - 컬럼레벨 : 컬럼과 동시에 제약조건 생성
 
 ```
-// 형식(1)
+-- 형식(1)
 컬럼명 데이터형 NOT NULL
 ```
 
 ```
-// 형식(2) : 권장사항 => 명칭을 통해 제약조건에 대한 수정과 삭제가 용이하다
+-- 형식(2) : 권장사항 => 명칭을 통해 제약조건에 대한 수정과 삭제가 용이하다
 컬럼명 데이터형 CONSTRAINT 제약조건명 NOT NULL
 ```
 
 ```
-// 형식 (3) : 표 제작 후에 추가하기
+-- 형식 (3) : 표 제작 후에 추가하기
 ALTER TABLE 테이블명 MODIFY 컬럼명 CONSTRAINT 제약조건명 NOT NULL
 ```
 
 ```
-// 예시
+-- 예시
 name VARCHAR2(34) NOT NULL
 ```
 
 ### ```UNIQUE```
-  - 유일값 , 중복이 없는 값(NULL 허용)
-  - 후보키(이메일, 전화번호 , 주민번호)
+- 유일값 , 중복이 없는 값 (NULL 허용)
+- 후보키 (이메일 , 전화번호 , 주민번호)
+- 컬럼을 다 생성한 후 테이블 마지막에 첨부하는 것을 권장한다.
+
+```
+-- 형식 (1)
+컬럼명 데이터형 UNIQUE
+```
+```
+-- 형식 (2)
+컬럼명 데이터형 CONSTRAINT 제약조건명(=테이블명_컬럼명_uk) UNIQUE(컬럼명)
+```
+```
+-- 형식 (3)
+컬럼명 데이터형, 
+CONSTRAINT 제약조건명(=테이블명_컬럼명_uk) UNIQUE(컬럼명)
+```
+
+```
+-- 형식 (4) : 테이블 제작 후 제약조건 설정
+ALTER TABLE 테이블명 ADD 컬럼명 CONSTRAINT 제약조건명(=테이블명_컬럼명_uk) UNIQUE(컬럼명)
+```
+
 ```
 email VARCHAR2(200) UNIQUE
 ```
 
-### ```PRIMARY KEY``` : NOT NULL + UNIQUE
-  - ID , 게시물번호 , 영화번호 
-  - 권장사항 : 모든 테이블은 PRIMARY KEY를 한 개 이상 가지고 있다.
+### ```PRIMARY KEY``` 
+- NOT NULL + UNIQUE = NULL값 허용X + 중복 허용X
+- 일반적으로 숫자에 사용 : 게시물번호 , 영화번호 => MAX+1, SEQUENCE(자동증가번호)
+- 예외적으로 ID가 대표적인 PRIMARY KEY 
+- 권장사항 : 모든 테이블은 PRIMARY KEY를 한 개 이상 가지고 있다.
+  - 이상 현상 방지(무결성)
+  - 수정 OR 삭제 시, => 원치 않는 데이터가 적용됨
+- 컬럼을 다 생성한 후 테이블 마지막에 첨부하는 것을 권장한다.
+
+```
+-- 형식 (1)
+컬럼명 데이터형 PRIMARY KEY
+```
+
+```
+-- 형식 (2)
+컬럼명 데이터형 CONSTRAINT 제약조건명(=테이블명_컬럼명_pk) PRIMARY KEY(컬럼명)
+```
+
+```
+-- 형식 (3) : 테이블 제작 후 제약조건 설정
+ALTER TABLE 테이블명 ADD 컬럼명 CONSTRAINT 제약조건명(=테이블명_컬럼명__pk) PRIMARY KEY(컬럼명)
+```
+
+
 ```
 id VARCHAR2(20) PRIMARY KEY
 ```
 
-### ```FOREIGN KEY``` : 외래키 , 참조(다른 테이블의 컬럼값을 참조)
-  - 정규화를 통해 테이블을 여러 개 만들 때 JOIN할 때 기준이 되는 컬럼
-  - 어떤 값을 참조할지 ```REFERENCE```를 꼭 함께 작성해야 함
+### ```FOREIGN KEY```
+- 외래키 , 참조키
+- 참조하는 다른 테이블의 컬럼값을 벗어나면 안됨
+- 게시판 , 댓글 
+- 정규화를 통해 테이블을 여러 개 만들 때 JOIN 기준이 되는 컬럼
+- 어떤 값을 참조할지 ```REFERENCE```를 꼭 함께 작성해야 함
+- 컬럼을 다 생성한 후 테이블 마지막에 첨부하는 것을 권장한다.
+
 ```
-deptno NUBER(2) FOREIGN KEY
-REFERENCE dept(deptno)
+컬럼명 데이터형 CONSTRAINT 제약조건명 FOREIGN KEY(컬럼명)
+REFERENCES 참조할 테이블명(칼럼명)
 ```
 
-### ```CHECK``` : 지정된 데이터만 첨부
-  - 라디오버튼 , 콤보박스 사용 시
-  - 부서명, 직위에 활용
+
+
+```
+deptno NUBER(2) FOREIGN KEY
+REFERENCES dept(deptno)
+```
+
+### ```CHECK```
+- 지정된 데이터만 첨부
+- 입력시에 라디오버튼 , 콤보박스를 사용할 때 활용한다.
+- 부서명, 직위에 활용
+- 컬럼을 다 생성한 후 테이블 마지막에 첨부하는 것을 권장한다.
+
+```
+-- 형식 (1)-1
+컬럼명 데이터형 CHECK(컬럼명 IN(10,20,30))
+```
+
+```
+-- 형식 (1)-2
+컬럼명 데이터형 CHECK(컬럼명>0)
+```
+
+```
+-- 형식 (2) : 권장사항(제약조건에 이름을 붙여야 수정,삭제에 용이함)
+컬럼명 데이터형 CONSTRAINT 제약조건명 CHECK(컬럼명>0)
+```
+
+
+
+
+
 ```
 sex VARCHAR2(4) CHECK(sex IN('남자' ,'여자'));
 ```
 
-### ```DEFAULT``` : 저장값이 없는 경우에 자동으로 설정된 값을 첨부
+### ```DEFAULT```
+- 저장값이 없는 경우에 자동으로 설정된 값을 첨부
+
+- 컬럼레벨 (컬럼뒤)에 작성해야 한다.
+  - 컬럼레벨 : 컬럼과 동시에 제약조건 생성
+
 ```
 regdate DATE DEFAULT SYSDATE
 ```
@@ -98,7 +190,7 @@ CREATE TABLE dept_test(
 );
 ```
 
-- 순서 : NOT NULL => DEFAULT => PRIMARY => FOREIGN => CHECK
+#### 2. 제약조건 제작 순서 : NOT NULL => DEFAULT => PRIMARY => FOREIGN => CHECK
 ```
 CREATE TABLE emp_test(    
     empno NUMBER(4),
@@ -118,16 +210,16 @@ CREATE TABLE emp_test(
 );
 ```
 
+#### 3. freeboard
+
 - 조건
-
-
 |freeboard|||| | | | ||
 |---|-|----- |----|---- |---- |----  |-----  |----|
 |컬럼명|no|name  |email|  subject  |content  |pwd   |regdate   |hit|
 |PK/FK/NN|PK | NN   |UK   |NN   |NNN  |NN  |DEFAULT SYSDATE|DEFAULT 0|
 |데이터형|NUMBER|VAR(34)|VAR(200)|VAR(4000)|CLOB|VAR(10)|DATE|NUMBER|
 
-
+- 조건(제약조건)에 맞게 테이블 제작
 ```
 DROP TABLE freeboard;
 
@@ -146,6 +238,17 @@ CONSTRAINT fb_email_uk UNIQUE(email)
 ```
 
 
+- 제작된 테이블에 데이터 삽입
+
+```
+INSERT INTO freeboard(no,name,email,subject,content,pwd)
+VALUES(1,'홍길동','hong1@sist.co.kr','오라클 제약조건','제약조건=>게시판','1234')
+INSERT INTO freeboard(no,name,email,subject,content,pwd)
+VALUES(1,'홍길동','hong1@sist.co.kr','오라클 제약조건','제약조건=>게시판','1234')
+```
+
+
+#### 4. notnull 제약조건
 
 
 ```
@@ -187,6 +290,7 @@ ALTER TABLE notnull_test ADD sex VARCHAR2(10) CHECK(sex IN('남자','여자'));
 
 
 
+#### 5. DDL 테이블 생성 연습
 - DDL 테이블 생성 연습(1)
 ```
 CREATE TABLE 제품(
@@ -230,7 +334,7 @@ CREATE TABLE 판매전표(
 ```
 
 
-
+#### 6. DDL 테이블 삭제 순서
 - 삭제할때도 참조받는 것 순서대로 삭제해야함
   - 표 만드는 순서 : 제품 > 전표상세 > 판매전표
   - 삭제하는 순서 : 판매전표 > 전표상세 > 제품
@@ -241,6 +345,7 @@ DROP TABLE 전표상세;
 DROP TABLE 제품;
 ```
 
+#### 6. 제약조건 확인
 - 연습(1) : 제약조건 사용된 컬럼명 확인하기
 ```
 SELECT owner,constraint_name,table_name,constraint_type,column_name 
@@ -260,7 +365,7 @@ WHERE table_name='전표상세';
 
 
 
-#### 표 생성 후 제약조건 설정하기
+#### 7. 표 생성 후 제약조건 설정하기
 
 - DDL 테이블 생성 후 제약조건 걸기 연습(1)
   - MODIFY : NOT NULL
@@ -304,9 +409,7 @@ CREATE TABLE 판매전표(
     총액 NUMBER
 );
 ```
-```
 
-```
 
 
 
