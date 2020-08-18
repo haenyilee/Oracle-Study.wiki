@@ -10,21 +10,23 @@ SQL에서 기본 산술 연산자 사용하기
 다양한 연산자를 활용하는 방법
 정렬하여 출력하기 - ORDER BY 절 사용하기
 집합 연산자
-2장 SQL 단일행 함수를 
 
 
 
 # SQL언어
 ![](https://media.geeksforgeeks.org/wp-content/uploads/sql-commands.jpg)
+
 ### DCL : 데이터 제어 , 접근권한 주고 뺏기(DBA들의 권한)
   - GRANT : 권한 부여
     - (예) GRANT CREATE VIEW TO _hr_ : hr에게 view를 생성할 수 있는 권한을 주겠다
   - REVOKE : 권한 해제
+
 ### DML : 데이터 조작어
   - SELECT : 데이터 검색 (DQL : 질의어)
   - INSERT : 데이터 추가
   - UPDATE : 데이터 수정
   - DELETE : 데이터 삭제(ROW 한줄씩)
+
 ### DDL : 데이터 정의어
   - DBA : table, view, sequence, PL/SQL
   - CREATE : 생성
@@ -52,10 +54,10 @@ SELECT 전체검색 or 원하는 데이터만 검색
 FROM table명(데이터가 저장된 위치)
 -------------------- 옵션조건 ----------------------
 [
-    1. WHERE (조건) : 일반 사용자가 요청한 데이터 검색
-    2. GROUP BY : 지정된 그룹별로 데이터 처리
-       HAVING : 그룹별 조건
-    3. ORDER BY : 정렬
+    1. WHERE 조건문 : 일반 사용자가 요청한 데이터 검색
+    2. GROUP BY 그룹컬럼 : 지정된 그룹별로 데이터 처리
+       HAVING 그룹조건 : 그룹별 조건
+    3. ORDER BY 컬럼명 ASC|DESC : 정렬
        (ASC : 올림차순 / DESC : 내림차순)
 ]
 ---------------------------------------------------
