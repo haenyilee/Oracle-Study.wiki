@@ -132,3 +132,55 @@ RANK() OVER(ORDER BY (kor+eng+math) DESC)
 FROM student;
 ```
 
+
+
+## rownum
+- rownum : 자동지정번호 (오라클에서 지정하는 컬럼명)
+- 중간에 수정이나 추가되면 자동으로 1번부터 다시 매겨짐
+
+#### rownum 사용하기
+```sql
+SELECT empno,ename,rownum
+FROM emp;
+```
+
+#### rownum으로 5개씩 자르기
+```sql
+SELECT empno,ename,rownum
+FROM emp
+WHERE rownum<=5;
+```
+
+#### 급여가 높은 사람 상위 5명만 출력하기 (_인라인뷰_ )
+- 비교연산자 활용하기
+```sql
+SELECT ename,sal,rownum
+FROM (SELECT empno,ename,sal FROM emp ORDER BY sal DESC)
+WHERE rownum<=5;
+```
+
+
+- BETWEEN 연산자 활용하기
+```sql
+SELECT ename,sal,rownum
+FROM (SELECT empno,ename,sal FROM emp ORDER BY sal DESC)
+WHERE rownum BETWEEN 1 AND 5;
+```
+
+#### 급여 높은 순으로 중위권 5명만 출력하기 (_인라인뷰_ )
+- 오류
+```sql
+-- 오류 : **중간을 자를 순 없음**
+SELECT ename,sal,rownum
+FROM (SELECT empno,ename,sal FROM emp ORDER BY sal DESC)
+WHERE rownum BETWEEN 6 AND 8;
+```
+
+- 정상
+```sql
+SELECT empno,ename,sal,num
+FROM (SELECT empno,ename,sal,rownum as num
+FROM (SELECT empno,ename,sal 
+FROM emp ORDER BY sal DESC))
+WHERE num BETWEEN 6 AND 10;
+```
