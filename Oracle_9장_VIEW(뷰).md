@@ -5,9 +5,6 @@
 4. View 조회 및 삭제하기
 5. Materialized View(MVIEW) - 구체화된 뷰
 
-- VIEW
-- PL/SQL (Function , Procedure , Trigger)
-- INDEX
 
 # VIEW
 - 보여만 주는 상태
@@ -104,7 +101,7 @@ FROM emp,dept
 WHERE emp.deptno=dept.deptno;
 ```
 
-#### 
+#### 원본 테이블에 없는 컬럼 추가해서 View 생성하기
 - 학생 Table 생성
 ```SQL
 CREATE TABLE student(
@@ -116,18 +113,21 @@ math NUMBER(3),
 CONSTRAINT st_hakbun_pk PRIMARY KEY(hakbun)
 );
 ```
-- 
+- 데이터 넣기
 
 ```sql
 INSERT INTO student VALUES(1,'홍길동',80,90,75);
-INSERT INTO student VALUES(1,'홍길동',80,90,75);
-INSERT INTO student VALUES(1,'홍길동',80,90,75);
-INSERT INTO student VALUES(1,'홍길동',80,90,75);
+INSERT INTO student VALUES(2,'심청쓰',60,40,88);
+INSERT INTO student VALUES(3,'이도령',75,95,85);
+INSERT INTO student VALUES(4,'을지문덕',45,55,65);
+INSERT INTO student VALUES(5,'이순신',100,80,95);
+```
 
-
+- 원본 테이블에 없는 컬럼 추가해서 View 생성하기
+```sql
 CREATE OR REPLACE VIEW student_view(hakbun,name,kor,eng,math,total,avg,rank)
 AS
-SELECT hakbun,name,kor,eng,math,kor+eng+math,ROUND((kor+eng+math)/3.0,2)
+SELECT hakbun,name,kor,eng,math,kor+eng+math,ROUND((kor+eng+math)/3.0,2),
 RANK() OVER(ORDER BY (kor+eng+math) DESC) 
 FROM student;
 ```
