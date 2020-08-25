@@ -106,3 +106,6 @@ SELECT seq_no.nextval FROM DUAL;
 ```
 SQL> SELECT seq_no.currval FROM DUAL;
 ```
+
+
+
