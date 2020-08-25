@@ -69,6 +69,11 @@ VALUES(jb_no_seq.nextval,'홍길동','JSP처음수업','사용법(JavaScript,CSS
 COMMIT;
 ```
 
+
+```sql
+INSERT INTO jsp_board(no,name,subject,content,pwd) VALUES(jb_no_seq.nextval,'홍길동','JSP처음 수업','사용법(JavaScript,CSS)','1234');
+```
+
 ## START WITH
 - 시작번호
 
