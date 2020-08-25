@@ -179,7 +179,7 @@ WHERE rownum BETWEEN 6 AND 8;
 - 정상
 ```sql
 SELECT empno,ename,sal,num
-FROM (SELECT empno,ename,sal,rownum as num
+FROM (SELECT empno,ename,sal,rownum as num  /* as num : Ailas num */
 FROM (SELECT empno,ename,sal 
 FROM emp ORDER BY sal DESC))
 WHERE num BETWEEN 6 AND 10;
