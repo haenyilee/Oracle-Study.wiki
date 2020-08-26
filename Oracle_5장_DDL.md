@@ -1,11 +1,11 @@
 ## 목차
-CREATE - 새로 생성하라
-ALTER 명령
-TRUNCATE 명령
-DROP 명령
-DELETE, TRUNCATE, DROP 명령어의 차이점 비교
-11g에서 추가된 기능 소개
-Data Dictionary(데이터 딕셔너리)
+1. CREATE - 새로 생성하라
+2. ALTER 명령
+3. TRUNCATE 명령
+4. DROP 명령
+5. DELETE, TRUNCATE, DROP 명령어의 차이점 비교
+6. 11g에서 추가된 기능 소개
+7. Data Dictionary(데이터 딕셔너리)
 
 # SQL의 종류
 <html>
