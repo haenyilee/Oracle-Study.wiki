@@ -106,6 +106,7 @@ ALTER TABLE DROP COLUMN 컬럼명;
 ```
 
 - 컬럼 이름 변경
+  - 컬럼명에 작은따옴표``` ' ' ``` 불필요
 ```
 ALTER TABLE table_name RENAME COLUMN 이전컬럼명 TO 변경컬럼명;
 ```
