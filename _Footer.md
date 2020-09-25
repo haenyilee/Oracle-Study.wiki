@@ -4,7 +4,7 @@
 1. 미리 알아야 할 몇 가지 중요한 개념
 2. 오라클 데이터베이스 서버에 접속하기
 
-## [1장](https://github.com/haenyilee/Oracle_Basic/wiki/Oracle_SQL%EC%96%B8%EC%96%B4_DML_SELECT) SELECT 명령을 이용하여 데이터를 조회합니다
+## [1장](https://github.com/haenyilee/Oracle-Study/wiki/Oracle_01%EC%9E%A5_DML_SELECT) SELECT 명령을 이용하여 데이터를 조회합니다
 1. 모든 컬럼 조회하기
 2. 원하는 컬럼만 조회하기
 3. SELECT 명령에 표현식을 사용하여 출력하기
