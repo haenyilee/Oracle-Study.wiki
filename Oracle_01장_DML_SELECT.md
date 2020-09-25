@@ -1,18 +1,3 @@
-## 목록
-모든 컬럼 조회하기
-원하는 컬럼만 조회하기
-SELECT 명령에 표현식을 사용하여 출력하기
-컬럼 별칭 사용하여 출력하기
-DISTINCT 명령어로 중복된 값을 제거하고 출력하기
-연결 연산자로 컬럼을 붙여서 출력하기
-원하는 조건만 골라내기 - WHERE 절 사용
-SQL에서 기본 산술 연산자 사용하기
-다양한 연산자를 활용하는 방법
-정렬하여 출력하기 - ORDER BY 절 사용하기
-집합 연산자
-
-
-
 # SQL언어
 ![](https://media.geeksforgeeks.org/wp-content/uploads/sql-commands.jpg)
 
