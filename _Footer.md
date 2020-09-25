@@ -70,7 +70,7 @@
 6. 인덱스 관리 방법
 7. Invisible Index(인비저블 인덱스) -11g New Feature
 
-## 9장 VIEW(뷰)를 배웁니다
+## [9장](https://github.com/haenyilee/Oracle-Study/wiki/Oracle_09%EC%9E%A5_VIEW(%EB%B7%B0)) VIEW(뷰)를 배웁니다
 1. 단순 뷰(Simple View)
 2. 복합 뷰(Complex View)
 3. Inline View(인라인 뷰)
